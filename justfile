@@ -36,12 +36,11 @@ python-shell:
     python-runtime:dev /bin/bash
 
 download-data *args="":
-  podman run -it --rm \
+  podman run --rm \
     --userns=keep-id \
     --security-opt label=disable \
-    -v $(pwd):/app:Z \
-    -w /app \
-    python-runtime:dev python3 pipes/download.py {{args}}
+    -v $(pwd)/data:/app/data:Z \
+    localhost/transformer-integrador-3:dev download {{args}}
 
 ingest-data:
   podman run -it --rm \

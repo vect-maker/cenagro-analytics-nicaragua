@@ -1,5 +1,6 @@
 pub mod cli;
 pub mod dataframe;
+pub mod download;
 pub mod env;
 pub mod helpers;
 pub mod loaders;

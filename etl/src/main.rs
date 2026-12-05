@@ -1,5 +1,6 @@
 use anyhow::Result;
 use cenagro_cli::cli::{Cli, Commands, TransformArgs};
+use cenagro_cli::download;
 use cenagro_cli::pipelines;
 use cenagro_cli::saver;
 use clap::Parser;
@@ -34,6 +35,7 @@ async fn main() -> Result<()> {
     let cli = Cli::parse();
 
     match cli.command {
+        Commands::Download(args) => download::download_all(&args.out_dir, args.force).await,
         Commands::Transform(args) => run_transform(args).await,
     }
 }
