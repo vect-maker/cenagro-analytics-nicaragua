@@ -1,0 +1,109 @@
+# Typst academic paper, abstract, and presentation recipes
+
+# List available paper recipes
+default:
+    @just --justfile {{source_file()}} --list
+
+alias compile-resumen := compile-abstract
+alias preview-resumen := preview-abstract
+
+# Build the Typst container image (typst 0.15.1 + Liberation fonts)
+[no-cd]
+build-container:
+    podman build -f infra/typst.Containerfile -t typst-runtime:dev .
+
+# Run typst inside the container
+[no-cd]
+run-typst *args="":
+    podman run --rm \
+        --userns=keep-id \
+        --security-opt label=disable \
+        -v $(pwd):/app:Z \
+        -w /app \
+        typst-runtime:dev {{args}}
+
+# Export paper CSVs from DuckDB and compile monograph, abstract, and slides
+[no-cd]
+compile:
+    just paper export-data
+    just paper compile-monograph
+    just paper compile-abstract
+    just paper compile-slides
+
+# Compile the full monograph to docs/main.pdf
+[no-cd]
+compile-monograph:
+    mkdir -p docs
+    just paper run-typst compile paper/main.typ docs/main.pdf
+
+# Compile the JUDC abstract form to docs/abstract.pdf
+[no-cd]
+compile-abstract:
+    mkdir -p docs
+    just paper run-typst compile paper/abstract.typ docs/abstract.pdf
+
+# Compile the presentation slides to docs/slides.pdf
+[no-cd]
+compile-slides:
+    mkdir -p docs
+    just paper run-typst compile --font-path paper/fonts paper/slides.typ docs/slides.pdf
+
+# Render Mermaid architecture diagrams to PNGs
+[no-cd]
+render-diagrams:
+    mkdir -p paper/images/presentation
+    podman run --rm -u 0:0 -v $(pwd)/paper:/data:Z ghcr.io/mermaid-js/mermaid-cli/mermaid-cli -i /data/diagrams/diagram-architecture.mmd -o /data/images/presentation/diagram-architecture.png -b transparent -s 2.5
+    podman run --rm -u 0:0 -v $(pwd)/paper:/data:Z ghcr.io/mermaid-js/mermaid-cli/mermaid-cli -i /data/diagrams/diagram-etl.mmd -o /data/images/presentation/diagram-etl.png -b transparent -s 2.5
+    podman run --rm -u 0:0 -v $(pwd)/paper:/data:Z ghcr.io/mermaid-js/mermaid-cli/mermaid-cli -i /data/diagrams/diagram-warehouse.mmd -o /data/images/presentation/diagram-warehouse.png -b transparent -s 2.5
+
+# Export aggregated figure CSVs from DuckDB into paper/data/
+[no-cd]
+export-data:
+    mkdir -p paper/data
+    duckdb -dark-mode analytics/sources/warehouse/warehouse.duckdb -init sql/export-paper-data.sql -c ".exit"
+
+# Render monograph preview PNGs
+[no-cd]
+preview:
+    mkdir -p paper/preview
+    just paper run-typst compile --format png --ppi 150 paper/main.typ paper/preview/main-{n}.png
+
+# Render abstract preview PNGs
+[no-cd]
+preview-abstract:
+    mkdir -p paper/preview
+    just paper run-typst compile --format png --ppi 150 paper/abstract.typ paper/preview/abstract-{n}.png
+
+# Render slide preview PNGs
+[no-cd]
+preview-slides:
+    mkdir -p paper/preview/slides
+    rm -f paper/preview/slides/*.png
+    just paper run-typst compile --font-path paper/fonts --format png --ppi 150 paper/slides.typ paper/preview/slides/slide-{n}.png
+
+# Watch monograph for live recompilation
+[no-cd]
+watch:
+    mkdir -p docs
+    just paper run-typst watch paper/main.typ docs/main.pdf
+
+# Watch slides for live recompilation
+[no-cd]
+watch-slides:
+    mkdir -p docs
+    just paper run-typst watch --font-path paper/fonts paper/slides.typ docs/slides.pdf
+
+# Generate visual comparison PNGs for the monograph
+[no-cd]
+compare:
+    mkdir -p paper/comparison/original paper/comparison/typst docs
+    [ -f documento.pdf ] && pdftoppm -png -r 150 documento.pdf paper/comparison/original/page || true
+    pdftoppm -png -r 150 docs/main.pdf paper/comparison/typst/page
+
+# Generate visual comparison PNGs for the slides
+[no-cd]
+compare-slides:
+    mkdir -p paper/comparison/slides/original paper/comparison/slides/typst
+    rm -f paper/comparison/slides/original/*.png paper/comparison/slides/typst/*.png
+    pdftoppm -png -r 150 "diapositivaJUDC.pdf" paper/comparison/slides/original/slide
+    just paper run-typst compile --font-path paper/fonts --format png --ppi 150 paper/slides.typ paper/comparison/slides/typst/slide-{n}.png

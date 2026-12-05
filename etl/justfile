@@ -1,0 +1,52 @@
+# ETL & Rust CLI (cenagro-cli) recipes
+
+# List available ETL recipes
+default:
+    @just --justfile {{source_file()}} --list
+
+alias run := transform
+
+# Build the Rust compiler base image (mold + clang + Rust 1.100.1)
+[no-cd]
+build-compiler:
+    podman build -f infra/compiler.Containerfile -t compiler-integrador-3:dev ./etl
+
+# Build the cenagro-cli container image (default: transformer-debug)
+[no-cd]
+build target="transformer-debug":
+    podman build --target {{target}} -f infra/transformer.Containerfile -t localhost/transformer-integrador-3:dev ./etl
+
+# Build the distroless production cenagro-cli container image
+[no-cd]
+build-prod:
+    podman build --target transformer-prod -f infra/transformer.Containerfile -t localhost/transformer-integrador-3:prod ./etl
+
+# Download raw CENAGRO 2011 .sav source files from INIDE
+[no-cd]
+download *args="":
+    podman run --rm \
+        --userns=keep-id \
+        --security-opt label=disable \
+        -v $(pwd)/data:/app/data:Z \
+        localhost/transformer-integrador-3:dev download {{args}}
+
+# Convert .sav files into Parquet and JSON metadata using ambers
+[no-cd]
+ingest *args="":
+    podman run --rm \
+        --userns=keep-id \
+        --security-opt label=disable \
+        -v $(pwd)/data:/app/data:Z \
+        localhost/transformer-integrador-3:dev ingest {{args}}
+
+# Run the DataFusion transformation pipeline to produce data/farms.parquet
+[no-cd]
+transform:
+    podman run -it --rm \
+        --userns=keep-id \
+        --security-opt label=disable \
+        -v $(pwd)/data:/app/data:Z \
+        -e FARMS_PATH=data/cenagro-2011-explotaciones-agropecuarias.parquet \
+        -e PARCELS_PATH=data/cenagro-2011-parcelas-aprovechamiento-tierra.parquet \
+        -e OUT_DIR=data \
+        localhost/transformer-integrador-3:dev transform

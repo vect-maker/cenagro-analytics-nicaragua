@@ -1,0 +1,64 @@
+# Analytics (DuckDB warehouse + Evidence.dev BI) recipes
+
+# List available analytics recipes
+default:
+    @just --justfile {{source_file()}} --list
+
+# Build the Evidence.dev BI container image
+[no-cd]
+build-container:
+    podman build -f infra/evidence.Containerfile -t evidence-dev-image .
+
+# Install Evidence.dev Node dependencies inside the container
+[no-cd]
+setup:
+    podman run -it --rm \
+        --userns=keep-id \
+        -p 3000:3000 \
+        -v ./analytics:/app:Z \
+        -w /app \
+        evidence-dev-image npm ci
+
+# Sync DuckDB source metadata with Evidence.dev
+[no-cd]
+add-meta:
+    [ -d analytics/node_modules ] || just analytics setup
+    podman run -it --rm \
+        --userns=keep-id \
+        -v ./analytics:/app:Z \
+        -w /app \
+        evidence-dev-image npm run sources -- --changed
+
+# Build the DuckDB analytical warehouse from data/farms.parquet and mappings/
+[no-cd]
+build-warehouse:
+    duckdb analytics/sources/warehouse/warehouse.duckdb -init sql/build-warehouse.sql -c ".exit"
+
+# Rebuild the DuckDB warehouse and sync Evidence.dev metadata
+[no-cd]
+refresh:
+    just analytics build-warehouse
+    just analytics add-meta
+
+# Start the Evidence.dev BI dev server on http://localhost:3000
+[no-cd]
+run:
+    [ -d analytics/node_modules ] || just analytics setup
+    -podman rm -f evidence-dev
+    podman run -it --rm \
+        --userns=keep-id \
+        --name evidence-dev \
+        -p 3000:3000 \
+        -v ./analytics:/app:Z \
+        -w /app \
+        evidence-dev-image /bin/sh -c "npm run sources -- --watch & npm run dev -- --host 0.0.0.0"
+
+# Build the static Evidence.dev BI site
+[no-cd]
+build:
+    [ -d analytics/node_modules ] || just analytics setup
+    podman run -it --rm \
+        --userns=keep-id \
+        -v ./analytics:/app:Z \
+        -w /app \
+        evidence-dev-image npm run build

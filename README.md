@@ -30,10 +30,10 @@ Los microdatos transformados, normalizados y anonimizados utilizados en esta inv
 
 | Directorio | Propósito |
 | :--- | :--- |
-| `etl/` | Código fuente en **Rust** para el pipeline de transformación y normalización de datos. |
+| `etl/` | CLI unificado en **Rust** (`cenagro-cli`) para descarga, ingesta `.sav` (`ambers`) y transformación (**DataFusion**). |
 | `analytics/` | Portal de visualización en **Evidence.dev**, incluyendo el marco teórico y análisis descriptivos. |
-| `infra/` | Definiciones de contenedores (**Containerfiles**) para el compilador, transformador y servidor de BI. |
-| `pipes/` | Scripts de soporte en Python para la ingesta inicial de archivos SPSS (`.sav`) a Parquet. |
+| `paper/` | Manuscrito académico, resumen JUDC y diapositivas en **Typst**. |
+| `infra/` | Definiciones de contenedores (**Containerfiles**) para Rust, Typst y el servidor de BI. |
 | `mappings/` | Diccionarios maestros en CSV para la tipificación de variables geográficas y categóricas. |
 | `sql/` | Scripts DDL/DML para la construcción del warehouse y carga de tablas en **DuckDB**. |
 
@@ -64,96 +64,88 @@ El proyecto utiliza `just` para orquestar todas las fases del ciclo de vida del 
 
 ```mermaid
 flowchart TD
-    C1["⚡ just download-data"] --> F1[("data/*.sav")]
-    F1 --> C2["⚡ just ingest-data"]
+    C1["⚡ just etl download"] --> F1[("data/*.sav")]
+    F1 --> C2["⚡ just etl ingest"]
     C2 --> F2[("data/*.parquet\n(Raw Staging)")]
-    F2 --> C3["⚡ just run-pipeline"]
+    F2 --> C3["⚡ just etl transform"]
     C3 --> F3[("data/farms.parquet\n(Wide Table OLAP)")]
-    F3 --> C4["⚡ just build-werehouse"]
+    F3 --> C4["⚡ just analytics build-warehouse"]
     M1[("mappings/*.csv\n(Dimensiones)")] --> C4
     C4 --> F4[("warehouse.duckdb")]
-    F4 --> C5["⚡ just add-meta-bi"]
-    C5 --> C6["⚡ just run-bi"]
+    F4 --> C5["⚡ just analytics add-meta"]
+    C5 --> C6["⚡ just analytics run"]
     C6 --> APP["🌐 localhost:3000\n(Portal Evidence)"]
 ```
 
 | Paso | Comando | Entrada (Input) | Salida (Output) |
 | :---: | :--- | :--- | :--- |
-| **1** | `just download-data` | Servidor INIDE (URL) | `data/*.sav` |
-| **2** | `just ingest-data` | `data/*.sav` | `data/*.parquet` + `*-metadata.json` |
-| **3** | `just run-pipeline` | `data/*.parquet` (explotaciones + parcelas) | `data/farms.parquet` |
-| **4** | `just build-werehouse` | `data/farms.parquet` + `mappings/*.csv` | `analytics/sources/warehouse/*.duckdb` |
-| **5** | `just add-meta-bi` | `warehouse.duckdb` | Metadatos sincronizados |
-| **6** | `just run-bi` | Almacén y metadatos | Servidor BI en `localhost:3000` |
+| **1** | `just etl download` | Servidor INIDE (URL) | `data/*.sav` |
+| **2** | `just etl ingest` | `data/*.sav` | `data/*.parquet` + `*-metadata.json` |
+| **3** | `just etl transform` | `data/*.parquet` (explotaciones + parcelas) | `data/farms.parquet` |
+| **4** | `just analytics build-warehouse` | `data/farms.parquet` + `mappings/*.csv` | `analytics/sources/warehouse/*.duckdb` |
+| **5** | `just analytics add-meta` | `warehouse.duckdb` | Metadatos sincronizados |
+| **6** | `just analytics run` | Almacén y metadatos | Servidor BI en `localhost:3000` |
 
 ---
 
 ### Fase 1: Configuración Inicial del Entorno (Setup Phase)
 
-Ejecute estos comandos una única vez para construir las imágenes de contenedor de cada tecnología e inicializar las dependencias:
+Ejecute `just setup` para inicializar todo el entorno automáticamente, o ejecute cada módulo por separado:
 
 ```bash
-# 1. Construir la imagen del runtime de Python para descargas e ingesta
-just build-python-container
+# Configuración completa (construye imágenes, instala dependencias BI/skills, clona referencias y descarga datos)
+just setup
 
-# 2. Construir la imagen base del compilador Rust (con mold y clang)
-just build-compiler
-
-# 3. Compilar el ejecutable ETL de Rust en su imagen ligera de producción
-just build-pipeline
-
-# 4. Construir la imagen del entorno del portal de BI (Evidence.dev sobre Node.js 24 LTS)
-just build-bi-container
-
-# 5. Instalar dependencias de Node.js en el portal de analytics (ejecuta npm ci dentro del contenedor)
-just setup-bi
+# O paso a paso por módulo:
+just etl build-compiler           # Imagen compilador Rust (mold + clang)
+just etl build                    # Imagen CLI cenagro-cli (perfil debug por defecto; use `build-prod` para release)
+just analytics build-container    # Imagen del portal BI (Evidence.dev sobre Node.js 24 LTS)
+just analytics setup              # Instala dependencias Node.js en analytics/
+just paper build-container        # Imagen de compilación Typst
 ```
 
 ---
 
 ### Fase 2: Flujo de Datos y Ejecución (Data Pipeline Flow)
 
-Una vez completada la fase de configuración, el flujo secuencial de datos se ejecuta mediante las siguientes recetas de `just`:
+Una vez completada la fase de configuración, el flujo secuencial de datos se ejecuta mediante los módulos `etl`, `analytics` y `paper`:
 
-#### 1. Ingesta y Extracción de Fuentes (Python Container)
-Descarga los microdatos oficiales desde los servidores del INIDE y genera los archivos intermedios tipificados:
+#### 1. Descarga e Ingesta de Fuentes (`cenagro-cli` en Rust)
+Descarga los microdatos oficiales desde los servidores del INIDE y convierte los archivos `.sav` a Parquet usando `ambers`:
 ```bash
 # Descarga los archivos SPSS (.sav) originales en la carpeta data/
-just download-data
+just etl download
 
 # Convierte los archivos .sav a formato Parquet columnar y extrae los metadatos JSON
-just ingest-data
+just etl ingest
 ```
 
 #### 2. Procesamiento Vectorizado y Modelado (Rust + DataFusion)
 Ejecuta el motor analítico compilado para aplicar limpieza de tipos, agrupaciones relacionales y feature engineering:
 ```bash
 # Procesa y combina fincas con parcelas pre-agregadas, calculando ratios e indicadores
-just run-pipeline
+just etl transform
 ```
 > **Salida:** Genera `data/farms.parquet`, una tabla de hechos denormalizada y optimizada para consultas analíticas.
 
 #### 3. Carga del Data Warehouse (DuckDB)
 Inicializa la base de datos analítica local, crea la tabla de hechos a partir del Parquet procesado y acopla los diccionarios dimensionales maestros:
 ```bash
-# Crea warehouse.duckdb, carga dimensions (mappings/) y define los Data Marts (vistas)
-just build-werehouse
+# Crea warehouse.duckdb, carga dimensiones (mappings/) y define los Data Marts (vistas)
+just analytics build-warehouse
 
 # Sincroniza el catálogo de datos y metadatos con el portal de Evidence
-just add-meta-bi
+just analytics add-meta
 ```
 
 #### 4. Visualización y Análisis (Evidence.dev)
-Asegúrese de haber ejecutado previamente `just setup-bi` para contar con las dependencias instaladas en `analytics/node_modules`. Luego, levante el portal interactivo de Business Intelligence para consultar las métricas e informes:
+Asegúrese de haber ejecutado previamente `just analytics setup` para contar con las dependencias instaladas en `analytics/node_modules`. Luego, levante el portal interactivo de Business Intelligence para consultar las métricas e informes:
 ```bash
-# Sincroniza el catálogo de datos y metadatos con el portal de Evidence
-just add-meta-bi
-
 # Inicia el servidor de desarrollo local en http://localhost:3000 con recarga en vivo
-just run-bi
+just analytics run
 
 # (Opcional) Compila el sitio estático para su despliegue público
-just build-bi
+just analytics build
 ```
 
 ---
