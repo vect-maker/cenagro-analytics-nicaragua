@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "bibtex-hygiene": {
+      "commit": "28c7166961126d29363471e29d3bec9008997724",
+      "computedHash": "4228884a75a7b5b6f16317fc022cae9a13cce8f359a67701be18937e4defbc04",
+      "skillPath": "skills/bibtex-hygiene/SKILL.md",
+      "source": "KalarisLabs/research-agent-skills",
+      "sourceType": "github"
+    },
+    "citation-audit": {
+      "commit": "ae2e4ae49d12ed8cce01f4927c43c7ade97271df",
+      "computedHash": "4d2b60ea0baee48176b6feffe8d99f6d1082f26bf4b47e777b3424fc295bf0ef",
+      "skillPath": "skills/citation-audit/SKILL.md",
+      "source": "wanshuiyin/Auto-claude-code-research-in-sleep",
+      "sourceType": "github"
+    },
+    "citation-verification": {
+      "commit": "a37613ce49bd3e1fafce05cd47ac804bc9d5d04f",
+      "computedHash": "62c4c17a7a8e59114cc195e1e254f408d56d52a50d51571d6271d41991584dee",
+      "skillPath": "skills/citation-verification/SKILL.md",
+      "source": "Galaxy-Dawn/claude-scholar",
+      "sourceType": "github"
+    },
+    "typst-paper": {
+      "commit": "3f908f9866b9d086909494c3acdb46fd61a66054",
+      "computedHash": "c2fced3a402270d80e4989e4bbd6eb42896e962c8b2a114495becd6fcf72109f",
+      "skillPath": "academic-writing-skills/typst-paper/SKILL.md",
+      "source": "bahayonghang/academic-writing-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

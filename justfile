@@ -103,15 +103,26 @@ run-pipeline:
     -e OUT_DIR=data \
     localhost/transformer-integrador-3:dev
 
+build-typst-container:
+  podman build -f infra/typst.Containerfile -t typst-runtime:dev .
+
+run-typst *args="":
+  podman run --rm \
+    --userns=keep-id \
+    --security-opt label=disable \
+    -v $(pwd):/app:Z \
+    -w /app \
+    typst-runtime:dev {{args}}
+
 compile-paper: export-paper-data compile-monograph compile-abstract compile-slides
 
 compile-monograph:
   mkdir -p docs
-  typst compile paper/main.typ docs/main.pdf
+  just run-typst compile paper/main.typ docs/main.pdf
 
 compile-abstract:
   mkdir -p docs
-  typst compile paper/abstract.typ docs/abstract.pdf
+  just run-typst compile paper/abstract.typ docs/abstract.pdf
 
 compile-resumen: compile-abstract
 
@@ -123,23 +134,23 @@ render-diagrams:
 
 compile-slides:
   mkdir -p docs
-  typst compile --font-path paper/fonts paper/slides.typ docs/slides.pdf
+  just run-typst compile --font-path paper/fonts paper/slides.typ docs/slides.pdf
 
 
 preview-paper:
   mkdir -p paper/preview
-  typst compile --format png --ppi 150 paper/main.typ paper/preview/main-{n}.png
+  just run-typst compile --format png --ppi 150 paper/main.typ paper/preview/main-{n}.png
 
 preview-abstract:
   mkdir -p paper/preview
-  typst compile --format png --ppi 150 paper/abstract.typ paper/preview/abstract-{n}.png
+  just run-typst compile --format png --ppi 150 paper/abstract.typ paper/preview/abstract-{n}.png
 
 preview-resumen: preview-abstract
 
 preview-slides:
   mkdir -p paper/preview/slides
   rm -f paper/preview/slides/*.png
-  typst compile --font-path paper/fonts --format png --ppi 150 paper/slides.typ paper/preview/slides/slide-{n}.png
+  just run-typst compile --font-path paper/fonts --format png --ppi 150 paper/slides.typ paper/preview/slides/slide-{n}.png
 
 export-paper-data:
   mkdir -p paper/data
@@ -148,11 +159,11 @@ export-paper-data:
 
 watch-paper:
   mkdir -p docs
-  typst watch paper/main.typ docs/main.pdf
+  just run-typst watch paper/main.typ docs/main.pdf
 
 watch-slides:
   mkdir -p docs
-  typst watch --font-path paper/fonts paper/slides.typ docs/slides.pdf
+  just run-typst watch --font-path paper/fonts paper/slides.typ docs/slides.pdf
 
 compare-paper:
   mkdir -p paper/comparison/original paper/comparison/typst docs
@@ -163,5 +174,5 @@ compare-slides:
   mkdir -p paper/comparison/slides/original paper/comparison/slides/typst
   rm -f paper/comparison/slides/original/*.png paper/comparison/slides/typst/*.png
   pdftoppm -png -r 150 "diapositivaJUDC.pdf" paper/comparison/slides/original/slide
-  typst compile --font-path paper/fonts --format png --ppi 150 paper/slides.typ paper/comparison/slides/typst/slide-{n}.png
+  just run-typst compile --font-path paper/fonts --format png --ppi 150 paper/slides.typ paper/comparison/slides/typst/slide-{n}.png
 

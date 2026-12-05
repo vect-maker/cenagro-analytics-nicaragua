@@ -184,7 +184,7 @@
 
 El sector agropecuario nicaragüense constituye el pilar histórico de la seguridad alimentaria, el empleo rural y las exportaciones del país. Sin embargo, su desempeño productivo y su capacidad de acumulación de capital han estado condicionados por fallas estructurales en el acceso a servicios financieros y marcadas asimetrías institucionales. Para comprender la estructura agraria contemporánea, resulta imperativo analizar el ciclo agrícola 2010-2011 capturado por el IV Censo Nacional Agropecuario (CENAGRO 2011), ejecutado por el Instituto Nacional de Información de Desarrollo (INIDE) y el Ministerio Agropecuario y Forestal (MAGFOR). Dicho levantamiento censal registró 227,541 explotaciones agropecuarias (consolidadas en 262,546 registros productivos en la base desnormalizada) en un momento histórico caracterizado por la recuperación macroeconómica posterior a la crisis financiera global de 2008-2009.
 
-Durante este ciclo agrícola, el país experimentó una reconfiguración sustancial de sus políticas públicas de fomento a la producción rural. Se inició una transición desde modelos de mercado desregulados hacia esquemas con mayor intervención, fomento crediticio solidario y presencia de la banca estatal de desarrollo, cuyo hito institucional fue la puesta en marcha del Banco de Fomento a la Producción (Banco Produzcamos). Por tanto, la información provista por los productores en la boleta censal refleja directamente su grado de inserción, adaptación o exclusión frente al ecosistema financiero disponible durante dicho periodo @cenagro2013[pp. 1-3].
+Durante este ciclo agrícola, el país experimentó una reconfiguración sustancial de sus políticas públicas de fomento a la producción rural. Se inició una transición desde modelos de mercado desregulados @boucher2005 hacia esquemas con mayor intervención, fomento crediticio solidario y presencia de la banca estatal de desarrollo, cuyo hito institucional fue la puesta en marcha del Banco de Fomento a la Producción (Banco Produzcamos) @nicaragua2007ley640. Por tanto, la información provista por los productores en la boleta censal @cenagro2013[pp. 1-3] refleja directamente su grado de inserción, adaptación o exclusión frente al ecosistema financiero disponible durante dicho periodo.
 
 == Planteamiento del Problema
 
@@ -227,7 +227,7 @@ El presente trabajo surge como resultado directo de la integración de competenc
 
 == Estado del Arte y Estudios Previos sobre el Crédito Agropecuario
 
-En América Latina y el Caribe, el crédito agropecuario ha sido objeto de exhaustivo debate empírico. Históricamente, las investigaciones agrarias han documentado que la baja penetración de los servicios bancarios en el campo obedece a costos de transacción prohibitivos, dispersión geográfica y carencia de títulos de propiedad formalizados que sirvan como colateral hipotecario. En el caso de Nicaragua, los estudios poscensales y diagnósticos institucionales han señalado que la estructura financiera rural se fragmenta entre una banca comercial altamente concentrada en exportadores tradicionales, un sector cooperativo de alcance territorial medio y una vasta red de prestamistas informales y acopiadores que imponen condiciones desfavorables a los pequeños productores @cenagro2013[pp. 1-4].
+En América Latina y el Caribe, el crédito agropecuario ha sido objeto de exhaustivo debate empírico. Históricamente, las investigaciones agrarias han documentado que la baja penetración de los servicios bancarios en el campo obedece a costos de transacción prohibitivos, dispersión geográfica y carencia de títulos de propiedad formalizados que sirvan como colateral hipotecario. En el caso de Nicaragua, la literatura empírica ha señalado que, tras las reformas de mercado, la estructura financiera rural permaneció fragmentada y restringida para los pequeños productores frente a las exigencias colaterales de la banca formal @boucher2005 @boucher2008.
 
 Sin embargo, los antecedentes empíricos han adolecido de limitaciones metodológicas: la mayoría de los análisis se han basado en agregados departamentales o encuestas de hogares rurales con muestras reducidas, lo cual impide modelar con precisión los mecanismos de exclusión y contrastar de forma controlada el desempeño de las fincas capitalizadas frente a las desprovistas de crédito.
 
@@ -239,11 +239,11 @@ En el contexto agrario de países en desarrollo, esta dinámica fue ampliada te�
 
 == Dinámica de la Fuerza Laboral: Absorción e Intensidad del Empleo
 
-En la economía agraria, la demanda de mano de obra está intrínsecamente ligada a la estacionalidad biológica de los cultivos y a la disponibilidad de liquidez para financiar los ciclos de siembra, fertilización y cosecha. La teoría clásica del desarrollo rural postula que el acceso a financiamiento permite a las unidades productivas expandir su escala operativa, absorbiendo una mayor densidad de trabajadores por manzana de tierra cultivada.
+En la economía agraria, la demanda de mano de obra está intrínsecamente ligada a la estacionalidad biológica de los cultivos y a la disponibilidad de liquidez para financiar los ciclos de siembra, fertilización y cosecha @feder1990. La teoría clásica del desarrollo rural postula que el acceso a financiamiento permite a las unidades productivas superar las restricciones de capital de trabajo y expandir su escala operativa, absorbiendo una mayor densidad de trabajadores por manzana de tierra cultivada @feder1990 @seven2020.
 
 No obstante, existe una distinción crucial entre dos hipótesis sobre el uso del capital en el campo:
-+ *Hipótesis de sustitución tecnológica:* El crédito se destina prioritariamente a la adquisición de maquinaria y agroquímicos intensivos, lo que desplaza la mano de obra humana y reduce la intensidad laboral por unidad de superficie.
-+ *Hipótesis de multiplicación y expansión operativa:* El capital financia capital de trabajo circulante (pago de jornales, mantenimiento e insumos), catalizando un aumento en la contratación total de trabajadores.
++ *Hipótesis de sustitución tecnológica:* El crédito se destina prioritariamente a la adquisición de maquinaria y agroquímicos intensivos, lo que desplaza la mano de obra humana y reduce la intensidad laboral por unidad de superficie, un patrón observado con mayor frecuencia en economías de altos ingresos @seven2020.
++ *Hipótesis de multiplicación y expansión operativa:* En economías en desarrollo, el capital financia capital de trabajo circulante (pago de jornales, mantenimiento e insumos), mitigando las restricciones que expulsan mano de obra fuera de la finca y catalizando un aumento en la absorción laboral agrícola @feder1990 @seven2020.
 
 Asimismo, resulta crítico analizar la calidad contractual de dicho empleo. La literatura especializada distingue entre el empleo permanente (asociado a la estabilidad socioeconómica del hogar rural) y el empleo temporal o estacional, el cual suele perpetuar esquemas de vulnerabilidad e ingresos volátiles si la liquidez solo se inyecta para atender picos de zafra sin generar relaciones laborales estables.
 
@@ -255,7 +255,7 @@ En Nicaragua y Centroamérica, la ganadería bovina tradicional ha operado hist�
 
 == Resiliencia y Diversificación Productiva como Mitigación de Riesgo
 
-La teoría de portafolio aplicada al agro establece que la diversificación horizontal (el policultivo y la coexistencia de rubros agrícolas y pecuarios) reduce la varianza de los ingresos de la unidad productiva ante la volatilidad climática y de precios. Los productores rurales que dependen de un monocultivo enfrentan un riesgo catastrófico en caso de sequía o desplome de precios internacionales. La disponibilidad de liquidez permite financiar la siembra concurrente de rubros de consumo básico (granos de ciclo corto) junto a cultivos comerciales y actividades pecuarias, mejorando la resiliencia económica global de la explotación.
+La teoría de portafolio aplicada al agro establece que la diversificación horizontal (el policultivo y la coexistencia de rubros agrícolas y pecuarios) reduce la varianza de los ingresos de la unidad productiva y fortalece la resiliencia ante la volatilidad climática y de precios @lin2011. Los productores rurales que dependen de un monocultivo enfrentan un riesgo catastrófico en caso de sequía o desplome de precios internacionales. La disponibilidad de liquidez permite financiar la siembra concurrente de rubros de consumo básico (granos de ciclo corto) junto a cultivos comerciales y actividades pecuarias, mejorando la resiliencia económica global de la explotación @lin2011.
 
 == Marco Conceptual y Definición Operativa de Variables (CENAGRO 2011)
 
@@ -410,7 +410,7 @@ Los resultados derivados del procesamiento cuantitativo del universo censal (CEN
 
 == Eficiencia del Ecosistema Financiero y Fuentes de Crédito
 
-En correspondencia con el tercer objetivo específico, se modeló el embudo de acceso al crédito (_Credit Funnel_) para cuantificar la fricción institucional que experimentan los productores agropecuarios al interactuar con el sistema financiero formal e informal.
+En correspondencia con el primer objetivo específico, se modeló el embudo de acceso al crédito (_Credit Funnel_) para cuantificar la fricción institucional que experimentan los productores agropecuarios al interactuar con el sistema financiero formal e informal.
 
 #figure(
   chart-embudo(),
@@ -436,7 +436,7 @@ Estos datos demuestran que, para la minoría de explotaciones que logran superar
 
 == Dinámica de la Fuerza Laboral: Densidad y Estabilidad Contractual
 
-Para dar respuesta al primer objetivo específico, se evaluó la Intensidad Laboral (absorción de trabajadores totales por manzana de superficie). Con el propósito de aislar el sesgo de economías de escala y evitar que los minifundios distorsionaran la comparación, la muestra se segmentó rigurosamente por clases de tamaño (`farm_size_class`), omitiendo el estrato micro (menor a una manzana) en este indicador.
+Para dar respuesta al segundo objetivo específico, se evaluó la Intensidad Laboral (absorción de trabajadores totales por manzana de superficie). Con el propósito de aislar el sesgo de economías de escala y evitar que los minifundios distorsionaran la comparación, la muestra se segmentó rigurosamente por clases de tamaño de explotación, omitiendo el estrato micro (menor a una manzana) en este indicador.
 
 #figure(
   chart-intensidad(),
@@ -458,7 +458,7 @@ Esta evidencia demuestra que, si bien el apalancamiento expande de manera notabl
 
 == Complejidad Productiva y Transición hacia la Intensificación Agrícola
 
-En correspondencia con el segundo objetivo específico, se contrastó el Índice de Diversificación (conteo de rubros operativos simultáneos) y la composición del uso del suelo para verificar si el capital inyectado permite mitigar el riesgo de monocultivo y superar la extensificación pecuaria.
+En correspondencia con el tercer objetivo específico, se contrastó el Índice de Diversificación (conteo de rubros operativos simultáneos) y la composición del uso del suelo para verificar si el capital inyectado permite mitigar el riesgo de monocultivo y superar la extensificación pecuaria.
 
 #figure(
   chart-complejidad(),
@@ -488,7 +488,7 @@ Este comportamiento valida empíricamente la teoría de intensificación de @bos
 El procesamiento determinista y el análisis empírico de los microdatos del IV Censo Nacional Agropecuario (CENAGRO 2011) mediante una arquitectura de _Modern Data Stack_ permiten establecer las siguientes conclusiones estructurales en correspondencia directa con los objetivos planteados:
 
 + *Falla de mercado por exclusión estructural de entrada, no por rechazo bancario:* El análisis del embudo de financiamiento demostró que el cuello de botella crítico del ecosistema rural no radica en una denegación generalizada de solicitudes en ventanilla bancaria (donde la tasa empírica de aprobación alcanza un elevado 92.6%), sino en una severa exclusión de base. El 84.1% de los productores censados ni siquiera formalizó una solicitud de préstamo formal, condicionados por la carencia de garantías hipotecarias, aislamiento geográfico y la autoexclusión por aversión al riesgo de pérdida patrimonial ante choques productivos.
-+ *Expansión laboral estacional y refutación de la sustitución tecnológica:* Se comprobó empíricamente que el financiamiento actúa como un potente catalizador de escala operativa y absorción de mano de obra en el campo, desestimando la hipótesis de sustitución tecnológica por mecanización. Las unidades medianas y grandes financiadas registraron un incremento masivo del 171.6% en su mediana de intensidad laboral (0.326 vs. 0.120 trabajadores/Mz), y las unidades pequeñas un aumento del 33.3% (1.667 vs. 1.250 trabajadores/Mz). Sin embargo, se evidenció una paradoja en la calidad contractual: el capital inyectado se destina predominantemente a financiar picos de demanda estacional (siembra y cosecha), perpetuando la dependencia del trabajo transitorio (72.5% de unidades financiadas operan con ratio permanente 0.0) en lugar de consolidar planillas fijas.
++ *Expansión laboral estacional y refutación de la sustitución tecnológica:* Se comprobó empíricamente que el financiamiento actúa como un potente catalizador de escala operativa y absorción de mano de obra en el campo, desestimando la hipótesis de sustitución tecnológica por mecanización. Las unidades medianas y grandes financiadas registraron un incremento masivo del 171.6% en su mediana de intensidad laboral (0.326 vs. 0.120 trabajadores/Mz), y las unidades pequeñas un aumento del 33.3% (1.667 vs. 1.250 trabajadores/Mz). Sin embargo, se evidenció una paradoja en la calidad contractual: el capital inyectado se destina predominantemente a financiar picos de demanda estacional (siembra y cosecha), perpetuando la dependencia del trabajo transitorio (68.6% de unidades financiadas operan exclusivamente con trabajadores temporales) en lugar de consolidar planillas fijas.
 + *Ruptura de la trampa de extensificación y diversificación productiva:* Se verificó que el apalancamiento financiero promueve una reconfiguración favorable en la vocación del uso del suelo, validando los postulados de intensificación agrícola de Boserup. Las explotaciones con crédito aumentaron significativamente su proporción de cultivos permanentes del 13.6% al 22.9% (+9.3 puntos porcentuales) y redujeron la superficie en pastos naturales del 19.1% al 16.8%, contrayendo el Ratio Pasto-Cultivo promedio de 4.18 a 2.71. Asimismo, el crédito facilitó la superación de barreras de entrada hacia nuevos rubros, desplazando el pico modal del Índice de Diversificación de 2 a 3 actividades productivas y mejorando la resiliencia económica frente al monocultivo.
 + *Aporte y pertinencia del producto integrador en Ciencia de Datos:* Se demostró la viabilidad técnica y el valor metodológico de integrar herramientas modernas de código abierto (Rust, Apache DataFusion, DuckDB, Parquet y Evidence.dev) para procesar censos masivos en hardware de consumo estándar. La articulación interdisciplinaria del plan de estudios permitió construir una infraestructura analítica reproducible, inmutable y auditada, capaz de transformar microdatos censales brutos en evidencia empírica rigurosa para el diseño de políticas públicas.
 
