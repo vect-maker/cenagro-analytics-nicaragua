@@ -1,0 +1,15 @@
+# AI agent skills recipes
+
+# List available skill recipes
+default:
+    @just --justfile {{source_file()}} --list
+
+# Restore AI agent skills from skills-lock.json
+[no-cd]
+install:
+    npx -y skills experimental_install -y -a antigravity codex
+
+# Update all AI agent skills to their latest versions
+[no-cd]
+update:
+    npx -y skills update -y

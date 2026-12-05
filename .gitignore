@@ -15,4 +15,14 @@ paper/preview/
 # Office lock files
 .~lock.*#
 
+# Reference repositories (cloned locally for pattern/stack reference)
+references/*
+!references/.gitkeep
+!references/justfile
+
+# Installed AI agent skills (restored from skills-lock.json via `just skills install`)
+.agents/skills/*
+!.agents/skills/.gitkeep
+!.agents/skills/justfile
+
 

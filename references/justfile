@@ -1,0 +1,48 @@
+# Reference project recipes
+
+# List available reference recipes
+default:
+    @just --justfile {{source_file()}} --list
+
+alias clone-references := clone
+alias clone-reference := clone-one
+
+# Clone or update all configured reference repositories into references/
+clone:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    refs_dir="{{source_directory()}}"
+    mkdir -p "$refs_dir"
+    # Format: "repo_url [target_dir_name]"
+    repos=(
+    )
+    if [ ${#repos[@]} -eq 0 ]; then
+        echo "No reference repositories configured yet in references/justfile."
+        exit 0
+    fi
+    for entry in "${repos[@]}"; do
+        read -r url name <<< "$entry"
+        if [ -z "${name:-}" ]; then
+            name="$(basename "$url" .git)"
+        fi
+        target="$refs_dir/$name"
+        if [ -d "$target/.git" ]; then
+            echo "Updating $name..."
+            git -C "$target" pull --ff-only
+        else
+            echo "Cloning $url into $target..."
+            git clone "$url" "$target"
+        fi
+    done
+
+# Clone a single reference repository into references/
+clone-one url name="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    refs_dir="{{source_directory()}}"
+    mkdir -p "$refs_dir"
+    target_name="{{name}}"
+    if [ -z "$target_name" ]; then
+        target_name="$(basename "{{url}}" .git)"
+    fi
+    git clone "{{url}}" "$refs_dir/$target_name"

@@ -1,5 +1,8 @@
+mod references
+mod skills '.agents/skills/justfile'
+
 default:
-  @just --list
+  @just --list --list-submodules
 
 enter:
   zellij --layout .ide/dev.kdl
