@@ -4,6 +4,15 @@ mod skills '.agents/skills/justfile'
 default:
   @just --list --list-submodules
 
+# Build all container images required by the project
+build-containers: build-python-container build-compiler build-pipeline build-bi-container build-typst-container
+
+# Full project setup: build images, install BI & agent dependencies, clone references, and download data
+setup: build-containers setup-bi
+  just skills install
+  just references clone
+  just download-data
+
 enter:
   zellij --layout .ide/dev.kdl
 
@@ -90,8 +99,11 @@ build-bi:
 build-compiler:
   podman build -f infra/compiler.Containerfile -t compiler-integrador-3:dev ./etl
 
-build-pipeline:
-  podman build -f infra/transformer.Containerfile -t localhost/transformer-integrador-3:dev ./etl
+build-pipeline target="transformer-debug":
+  podman build --target {{target}} -f infra/transformer.Containerfile -t localhost/transformer-integrador-3:dev ./etl
+
+build-pipeline-prod:
+  podman build --target transformer-prod -f infra/transformer.Containerfile -t localhost/transformer-integrador-3:prod ./etl
 
 run-pipeline:
   podman run -it --rm \
@@ -101,7 +113,7 @@ run-pipeline:
     -e FARMS_PATH=data/cenagro-2011-explotaciones-agropecuarias.parquet \
     -e PARCELS_PATH=data/cenagro-2011-parcelas-aprovechamiento-tierra.parquet \
     -e OUT_DIR=data \
-    localhost/transformer-integrador-3:dev
+    localhost/transformer-integrador-3:dev transform
 
 build-typst-container:
   podman build -f infra/typst.Containerfile -t typst-runtime:dev .

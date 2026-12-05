@@ -1,10 +1,11 @@
 [package]
-name = "etl"
+name = "cenagro-cli"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
 anyhow = "1.0"
+clap = { version = "4", features = ["derive", "env"] }
 datafusion = "55.2"
 snmalloc-rs = { version = "0.7", features = ["native-cpu"] }
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros"] }

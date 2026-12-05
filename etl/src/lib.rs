@@ -1,3 +1,4 @@
+pub mod cli;
 pub mod dataframe;
 pub mod env;
 pub mod helpers;

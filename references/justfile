@@ -15,6 +15,7 @@ clone:
     mkdir -p "$refs_dir"
     # Format: "repo_url [target_dir_name]"
     repos=(
+        "https://github.com/vect-maker/discovery-tool.git"
     )
     if [ ${#repos[@]} -eq 0 ]; then
         echo "No reference repositories configured yet in references/justfile."
