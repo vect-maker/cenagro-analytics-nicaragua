@@ -5,7 +5,7 @@ default:
   @just --list --list-submodules
 
 # Build all container images required by the project
-build-containers: build-python-container build-compiler build-pipeline build-bi-container build-typst-container
+build-containers: build-compiler build-pipeline build-bi-container build-typst-container
 
 # Full project setup: build images, install BI & agent dependencies, clone references, and download data
 setup: build-containers setup-bi
@@ -16,25 +16,6 @@ setup: build-containers setup-bi
 enter:
   zellij --layout .ide/dev.kdl
 
-build-python-container:
-  podman build -f infra/python.Containerfile -t python-runtime:dev .
-
-run-python *args="":
-  podman run -it --rm \
-    --userns=keep-id \
-    --security-opt label=disable \
-    -v $(pwd):/app:Z \
-    -w /app \
-    python-runtime:dev python3 {{args}}
-
-python-shell:
-  podman run -it --rm \
-    --userns=keep-id \
-    --security-opt label=disable \
-    -v $(pwd):/app:Z \
-    -w /app \
-    python-runtime:dev /bin/bash
-
 download-data *args="":
   podman run --rm \
     --userns=keep-id \
@@ -42,13 +23,12 @@ download-data *args="":
     -v $(pwd)/data:/app/data:Z \
     localhost/transformer-integrador-3:dev download {{args}}
 
-ingest-data:
-  podman run -it --rm \
+ingest-data *args="":
+  podman run --rm \
     --userns=keep-id \
     --security-opt label=disable \
-    -v $(pwd):/app:Z \
-    -w /app \
-    python-runtime:dev python3 pipes/ingest.py
+    -v $(pwd)/data:/app/data:Z \
+    localhost/transformer-integrador-3:dev ingest {{args}}
 
 setup-bi:
   podman run -it --rm \

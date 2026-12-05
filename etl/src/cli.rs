@@ -12,6 +12,8 @@ pub struct Cli {
 pub enum Commands {
     /// Download CENAGRO 2011 raw SPSS (.sav) source files from INIDE
     Download(DownloadArgs),
+    /// Convert CENAGRO 2011 .sav files into Parquet and JSON metadata
+    Ingest(IngestArgs),
     /// Transform CENAGRO Parquet datasets into the analytical farms.parquet output
     Transform(TransformArgs),
 }
@@ -25,6 +27,13 @@ pub struct DownloadArgs {
     /// Re-download files even if they already exist
     #[arg(short, long)]
     pub force: bool,
+}
+
+#[derive(Args, Clone, Debug)]
+pub struct IngestArgs {
+    /// Directory containing .sav files and receiving .parquet + metadata outputs
+    #[arg(long, env = "OUT_DIR", default_value = "data")]
+    pub data_dir: String,
 }
 
 #[derive(Args, Clone, Debug)]

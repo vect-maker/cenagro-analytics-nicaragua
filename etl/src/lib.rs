@@ -3,6 +3,7 @@ pub mod dataframe;
 pub mod download;
 pub mod env;
 pub mod helpers;
+pub mod ingest;
 pub mod loaders;
 pub mod mappings;
 pub mod pipelines;
