@@ -182,7 +182,7 @@
 
 == Contextualización del Tema
 
-El sector agropecuario nicaragüense constituye el pilar histórico de la seguridad alimentaria, el empleo rural y las exportaciones del país. Sin embargo, su desempeño productivo y su capacidad de acumulación de capital han estado condicionados por fallas estructurales en el acceso a servicios financieros y marcadas asimetrías institucionales. Para comprender la estructura agraria contemporánea, resulta imperativo analizar el ciclo agrícola 2010-2011 capturado por el IV Censo Nacional Agropecuario (CENAGRO 2011), ejecutado por el Instituto Nacional de Información de Desarrollo (INIDE) y el Ministerio Agropecuario y Forestal (MAGFOR). Dicho levantamiento censal registró 227,541 explotaciones agropecuarias (consolidadas en 262,546 registros productivos en la base desnormalizada) en un momento histórico caracterizado por la recuperación macroeconómica posterior a la crisis financiera global de 2008-2009.
+El sector agropecuario nicaragüense constituye el pilar histórico de la seguridad alimentaria, el empleo rural y las exportaciones del país. Sin embargo, su desempeño productivo y su capacidad de acumulación de capital han estado condicionados por fallas estructurales en el acceso a servicios financieros y marcadas asimetrías institucionales. Para comprender la estructura agraria contemporánea, resulta imperativo analizar el ciclo agrícola 2010-2011 capturado por el IV Censo Nacional Agropecuario (CENAGRO 2011), ejecutado por el Instituto Nacional de Información de Desarrollo (INIDE) y el Ministerio Agropecuario y Forestal (MAGFOR). Dicho levantamiento censal abarcó 227,541 explotaciones agropecuarias en el marco de la Encuesta de Post Enumeración Censal (excluyendo 12 municipios de difícil acceso) y consolidó 262,546 registros de explotaciones en la base censal nacional completa de los 153 municipios, en un momento histórico caracterizado por la recuperación macroeconómica posterior a la crisis financiera global de 2008-2009.
 
 Durante este ciclo agrícola, el país experimentó una reconfiguración sustancial de sus políticas públicas de fomento a la producción rural. Se inició una transición desde modelos de mercado desregulados @boucher2005 hacia esquemas con mayor intervención, fomento crediticio solidario y presencia de la banca estatal de desarrollo, cuyo hito institucional fue la puesta en marcha del Banco de Fomento a la Producción (Banco Produzcamos) @nicaragua2007ley640. Por tanto, la información provista por los productores en la boleta censal @cenagro2013[pp. 1-3] refleja directamente su grado de inserción, adaptación o exclusión frente al ecosistema financiero disponible durante dicho periodo.
 
@@ -205,7 +205,7 @@ En el plano socioeconómico, la privación de servicios financieros en el campo 
 
 Asimismo, la investigación se fundamenta en las prioridades estratégicas del Estado de Nicaragua, articulándose con el *Plan Nacional de Lucha contra la Pobreza para el Desarrollo Humano 2022-2026*, específicamente bajo su *Principio 4: Soberanía y Seguridad Alimentaria y Nutricional* y el *Eje 8: Producción en el Campo, Crédito y Diversificación* @grun2021[pp. 21, 98-103]. Proveer evidencia cuantitativa rigurosa a partir del CENAGRO permite informar la formulación de políticas públicas orientadas a democratizar los instrumentos de crédito rural y optimizar la asignación del gasto público.
 
-Desde el punto de vista tecnológico y metodológico, este estudio supera las limitaciones computacionales clásicas del análisis censal. Mediante la adopción de un *Modern Data Stack* basado en software libre de alto rendimiento, se demuestra que la ingeniería de datos permite transformar millones de registros crudos en almacenes analíticos reproducibles, sentando un precedente técnico para la investigación científica aplicada en la universidad.
+Desde el punto de vista tecnológico y metodológico, este estudio propone una alternativa abierta, gratuita y reproducible para el análisis censal en un solo nodo. Mediante la adopción de un *Modern Data Stack* basado en software libre, se demuestra que la ingeniería de datos permite transformar cientos de miles de registros crudos en almacenes analíticos auditables, sentando un precedente técnico para la investigación científica aplicada en la universidad.
 
 == Vinculación Curricular
 
@@ -303,7 +303,7 @@ Actuó como el componente metodológico y articulador transversal de la investig
 
 == CPRG011 - Programación I
 
-Proveyó las bases computacionales para el desarrollo de software estructurado y de alto rendimiento. Las competencias de lógica algorítmica, estructuras de control, modularización y tipado estricto se aplicaron directamente en la construcción del pipeline de ingestión y transformación de datos en lenguaje Rust (utilizando el motor Apache DataFusion). La aplicación de estos conceptos garantizó la seguridad en el manejo de memoria (_memory safety_), la inmutabilidad de los flujos de transformación y el procesamiento vectorizado en paralelo de más de 260,000 registros censales, superando las limitaciones de latencia y consumo de memoria RAM de los entornos tradicionales de análisis.
+Proveyó las bases computacionales para el desarrollo de software estructurado y reproducible. Las competencias de lógica algorítmica, estructuras de control, modularización y tipado estricto se aplicaron directamente en la construcción del pipeline de ingestión y transformación de datos en lenguaje Rust (utilizando el motor Apache DataFusion). La aplicación de estos conceptos garantizó la seguridad en el manejo de memoria (_memory safety_), la inmutabilidad de los flujos de transformación y el procesamiento vectorizado en paralelo de 262,546 registros de explotaciones y 394,068 registros de parcelas en un único nodo de consumo.
 
 == CEST011 - Estadística I
 
@@ -338,7 +338,7 @@ La investigación se desarrolló bajo un enfoque mixto (predominio cuantitativo 
 
 == Población y Unidades de Análisis
 
-La población objetivo y universo de estudio está constituida por la totalidad de las explotaciones agropecuarias de Nicaragua empadronadas durante el IV Censo Nacional Agropecuario (CENAGRO 2011). Dicho universo asciende a 227,541 explotaciones agropecuarias oficiales, las cuales, al desnormalizar las múltiples parcelas, rubros de aprovechamiento y módulos productivos, totalizan 262,546 unidades de registro analítico en el almacén de datos consolidado. La unidad de análisis corresponde a la Explotación Agropecuaria (EA), definida como toda extensión de tierra aprovechada para actividades agrícolas, pecuarias o forestales bajo una administración única @cenagro2013[p. 4].
+La población objetivo y universo de estudio está constituida por la totalidad de las explotaciones agropecuarias de Nicaragua empadronadas durante el IV Censo Nacional Agropecuario (CENAGRO 2011). Mientras la Encuesta de Post Enumeración Censal (PEC) cubrió un marco de 227,541 explotaciones tras excluir 12 municipios de difícil acceso @cenagro2013[p. 11], el archivo censal nacional completo comprende 262,546 registros de explotaciones agropecuarias distribuidos en los 153 municipios y 17 departamentos del país, los cuales integran el almacén de datos consolidado junto con 394,068 registros de parcelas. La unidad de análisis corresponde a la Explotación Agropecuaria (EA), definida como toda extensión de tierra aprovechada para actividades agrícolas, pecuarias o forestales bajo una administración única @cenagro2013[p. 4].
 
 == Técnicas e Instrumentos de Recolección de Datos
 
@@ -348,8 +348,8 @@ La recolección de los datos de base fue ejecutada por el Instituto Nacional de 
 
 El desarrollo de la investigación y del producto integrador se estructuró en cinco fases metodológicas secuenciales:
 
-+ *Fase 1: Ingesta y conversión estructural:* Lectura automatizada de los microdatos binarios de origen y conversión al estándar columnar abierto Apache Parquet, reduciendo el volumen de almacenamiento de 100 MB a 10 MB y habilitando lecturas rápidas sin sobrecarga de entrada/salida.
-+ *Fase 2: Limpieza, tipificación y perfilado:* Depuración de anomalías, imputación determinista de tipos de datos de precisión mínima viable mediante _downcasting_ y codificación de diccionarios (_dictionary encoding_) para variables categóricas, eliminando valores inválidos o registros huérfanos.
++ *Fase 1: Ingesta y conversión estructural:* Lectura automatizada en Rust (`ambers`) de los tres archivos binarios `.sav` de origen (`121.5 MB` en conjunto) y conversión al estándar columnar abierto Apache Parquet (`16.0 MB` crudos, consolidados posteriormente a `7.0 MB` en `farms.parquet` con compresión `zstd`), preservando los metadatos semánticos en formato JSON y habilitando lecturas columnares selectivas.
++ *Fase 2: Limpieza, tipificación y perfilado:* Depuración de anomalías, normalización de valores centinela y tipificación determinista de precisión mínima viable mediante _downcasting_ (`UInt8`, `UInt16`, `Float32`) en Apache DataFusion, eliminando valores inválidos o registros huérfanos.
 + *Fase 3: Modelado dimensional:* Diseño de un esquema analítico en estrella en DuckDB, vinculando tablas de dimensiones geográficas y estructurales con tablas de hechos operativas (`farm_labor`, `farm_credit_access`, `farm_land_use`).
 + *Fase 4: Agregación analítica y segmentación por grupos:* Formulación de consultas SQL analíticas para clasificar las explotaciones agropecuarias en grupos de comparación (financiadas frente a no financiadas), controlando por estratos de escala y derivando las métricas de empleo, suelo y diversificación.
 + *Fase 5: Síntesis gráfica y comunicación científica:* Implementación de visualizaciones vectoriales nativas en CeTZ y redacción del informe técnico integrado en Typst.
@@ -379,13 +379,15 @@ Debido a que las distribuciones agrarias presentan una extrema asimetría positi
 
 == Arquitectura Tecnológica del Modern Data Stack
 
-El producto integrador desarrollado consiste en una infraestructura analítica desacoplada y reproducible que procesa, modela y divulga los microdatos del CENAGRO 2011. La arquitectura se diseñó bajo el paradigma de _Modern Data Stack_ (MDS), separando estrictamente la capa de almacenamiento columnar inmutable, el motor de transformación vectorizado en memoria y la capa de presentación semántica. Esta separación permitió procesar más de 260,000 registros censales complejos en hardware estándar de consumo, manteniendo tiempos de respuesta inferiores a un segundo sin depender de clústeres distribuidos costosos.
+El producto integrador desarrollado consiste en una infraestructura analítica desacoplada y reproducible que procesa, modela y divulga los microdatos del CENAGRO 2011. La arquitectura se diseñó bajo el paradigma de _Modern Data Stack_ (MDS), separando estrictamente la capa de almacenamiento columnar inmutable, el motor de transformación vectorizado en memoria y la capa de presentación semántica. Esta separación permitió procesar 262,546 explotaciones y 394,068 parcelas censales en hardware estándar de consumo —ejecutando la ingesta binaria en ~41 s y la transformación vectorizada en ~7.7 s, con consultas analíticas sub-segundo en DuckDB— sin depender de clústeres distribuidos costosos.
+
+Desde el punto de vista metodológico, la arquitectura ofrece una alternativa abierta, gratuita y reproducible frente al ecosistema tradicional de archivos `.sav` (SPSS). Si bien el formato `.sav` cumplió históricamente un rol valioso en la distribución de encuestas estadísticas, su flujo habitual depende de software propietario de pago y esquemas orientados a filas. En contraste, la combinación de estándares abiertos columnares (Apache Arrow y Parquet) con motores embebidos (Rust, Apache DataFusion y DuckDB) permite que cualquier investigador audite y replique el procesamiento sin costos de licencia. Asimismo, aunque existen motores distribuidos multi-nodo como Apache Spark —e incluso extensiones distribuidas sobre DataFusion como Ballista— para volúmenes masivos a escala de clúster, este proyecto opta deliberadamente por aprovechar al máximo las capacidades paralelas y vectorizadas de un único nodo (una computadora portátil o de escritorio estándar), evitando la sobrecarga operativa de un clúster distribuido para conjuntos censales de cientos de miles de registros.
 
 == Pipeline ETL y Procesamiento Vectorizado en Rust
 
 El núcleo de transformación de datos se implementó en el lenguaje de programación de sistemas Rust, utilizando el motor de consulta vectorizado Apache DataFusion y el estándar de memoria Apache Arrow. El pipeline opera en tres fases:
 + *Ingesta columnar estricta:* Conversión directa de los ficheros de microdatos a tablas Parquet, garantizando compresión eficiente por bloques de columnas.
-+ *Tipificación segura y optimización de memoria:* Aplicación de _downcasting_ a tipos de datos enteros mínimos viables (e.g., enteros de 8 y 16 bits para códigos de rubros y banderas lógicas) y codificación de diccionarios (_Dictionary Encoding_) para cadenas de texto de baja cardinalidad, maximizando el aprovechamiento de la memoria caché L1/L2 del CPU.
++ *Tipificación segura y optimización de memoria:* Aplicación de _downcasting_ a tipos de datos enteros mínimos viables (`UInt8` y `UInt16` para códigos geográficos, actividad principal y conteos laborales) junto con compresión columnar `zstd` en Parquet, reduciendo la huella en memoria RAM y en disco.
 + *Desnormalización OLAP:* Construcción de una tabla ancha consolidada (_Wide-Table OLAP_) que integra las variables de crédito, superficie cultivada, inventario pecuario y fuerza laboral en un solo esquema desacoplado.
 
 == Almacén de Datos Analítico en DuckDB
@@ -632,11 +634,11 @@ El siguiente esquema describe el flujo de ingeniería de datos y la arquitectura
           [
             #badge("SPSS .sav", rgb("#dbeafe"), rgb("#1e40af"))
             #h(1.5pt)
-            #badge("~100 MB", rgb("#f1f5f9"), rgb("#475569"))
+            #badge("~121.5 MB", rgb("#f1f5f9"), rgb("#475569"))
           ]
         )
         #text(size: 6.8pt, fill: rgb("#475569"))[
-          Archivos relacionales con 262,560 registros de explotaciones agropecuarias y variables productivas crudas.
+          Archivos relacionales con 262,546 registros de explotaciones agropecuarias y 394,068 registros de parcelas.
         ]
       ]
     )

@@ -414,7 +414,7 @@
     icon: image("../images/presentation/logos/spss.png"),
     badge-fill: white,
     title: [Población Censal],
-    subtitle: [227,541 fincas (universo exhaustivo)],
+    subtitle: [262,546 fincas (153 municipios)],
     height: auto,
     inset: (x: 14pt, y: 13pt),
     body-size: 11.8pt,
@@ -441,7 +441,7 @@
     body: [
       #list(
         [*Definición censal:* Extensión de tierra para actividades agropecuarias bajo una administración única.],
-        [*Desacoplamiento:* Extracción con Python (`pyreadstat`) a Parquet crudo y diccionario a JSON estructurado.],
+        [*Desacoplamiento:* Extracción en Rust (`ambers`) a Parquet crudo y diccionarios en JSON estructurado.],
         [*Integridad semántica:* Preservación de 100% de categorías, encodings y etiquetas sin alteración.],
       )
     ]
@@ -510,8 +510,8 @@
     leading: 0.52em,
     body: [
       #list(
-        [*Dictionary Encoding:* Cadenas categóricas comprimidas a diccionarios de enteros.],
-        [*-90% en disco:* De 100 MB crudos a 10 MB Parquet con compresión Snappy.],
+        [*Downcasting:* Tipos mínimos viables (`UInt8`/`UInt16`) en Apache DataFusion.],
+        [*-94% en disco:* De 121.5 MB crudos (.sav) a 7.0 MB en Parquet con compresión Zstd.],
         [*Métricas derivadas:* Estratos censales (`farm_size_class`) e intensidades listos.],
       )
     ]

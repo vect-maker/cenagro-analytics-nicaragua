@@ -1,0 +1,182 @@
+# CURSO DE REDACCIÓN Y PUBLICACIÓN DE ARTÍCULO CIENTÍFICO
+**Unidad I. Fundamentos de la publicación científica**  
+**Actividad 2.2 Encuentro sincrónico de acompañamiento y orientación al Producto de Unidad I**
+
+## PLANTILLA PARA EL DIAGNÓSTICO DE POTENCIAL PUBLICABLE DEL ARTÍCULO CIENTÍFICO
+
+---
+
+### I. Datos generales
+* **Nombre del participante:** José Daniel Miranda Pérez
+* **Área de conocimiento o disciplina:** Ingeniería en Ciencias de Datos / Ciencia de Datos Aplicada
+* **Institución o unidad académica:** Universidad Nacional Autónoma de Nicaragua, Managua (UNAN-Managua)
+* **Fecha:** 6 de diciembre de 2026
+
+---
+
+### II. Investigación base seleccionada
+
+#### 2.1 Título de la investigación, tesis, proyecto o experiencia académica
+*Impacto del Financiamiento en el Empleo y la Diversificación Productiva de Explotaciones Agropecuarias Nicaragüenses* (Proyecto Integrador CENAGRO 2011; repositorio reproducible con pipeline ETL en Rust `cenagro-cli`, almacén analítico en DuckDB, manuscrito en Typst y conjunto de datos depositado en Zenodo).
+
+#### 2.2 Tipo de trabajo
+- [x] Investigación concluida
+- [ ] Tesis
+- [x] Proyecto de investigación
+- [ ] Estudio institucional
+- [ ] Experiencia académica sistematizada
+- [ ] Otro: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+#### 2.3 Nivel de avance
+- [x] Concluido
+- [x] Resultados finales disponibles
+- [ ] Resultados parciales consolidados
+- [ ] En proceso de análisis
+
+**Explique brevemente:**  
+La investigación base y su infraestructura tecnológica están concluidas y verificadas de extremo a extremo: la ingesta nativa de los tres archivos binarios `.sav` del IV CENAGRO 2011 (`262,546` explotaciones agropecuarias y `394,068` parcelas) a Parquet, la transformación columnar vectorizada con Rust y Apache DataFusion (`7.72 s`), el almacén analítico en DuckDB (`warehouse/warehouse.duckdb`), la exportación determinista de datos a CSV (`paper/data/`), la compilación de la monografía en Typst (`docs/main.pdf`) y la publicación abierta del conjunto de datos procesado en Zenodo (`doi:10.5281/zenodo.20652059`).
+
+---
+
+### III. Valoración inicial del potencial publicable
+
+#### 3.1 ¿Qué resultados relevantes posee la investigación?
+Posee un pipeline reproducible de alto rendimiento en un solo nodo (`cenagro-cli` en Rust + `ambers` + Apache DataFusion + DuckDB + Typst) que procesa `262,546` fincas y `380` variables en `~7.7 s`, elimina dependencias mixtas frágiles, preserva la trazabilidad de metadatos SPSS y valida empíricamente métricas de financiamiento rural, empleo y diversificación productiva sobre el universo censal.
+
+#### 3.2 ¿Cuál considera que es el principal aporte de esos resultados?
+Demostrar que una arquitectura *Modern Data Stack* en un solo nodo —basada en almacenamiento columnar abierto (Apache Arrow/Parquet), ejecución contenerizada y compilación científica reproducible— permite transformar microdatos censales heredados en formato SPSS (`.sav`) en hallazgos estadísticos auditables sin requerir clústeres distribuidos ni software estadístico propietario.
+
+#### 3.3 ¿Qué comunidad académica o profesional podría interesarse en ellos?
+Investigadores en ciencia de datos aplicada, ingenieros de datos, especialistas en cómputo reproducible, institutos nacionales de estadística (como el INIDE), economistas agrarios que trabajan con censos públicos y equipos universitarios que requieren procesar grandes encuestas oficiales con recursos computacionales locales limitados.
+
+#### 3.4 ¿Por qué considera que estos resultados mantienen relevancia científica?
+Porque la mayoría de los censos y encuestas oficiales en América Latina continúan distribuyéndose en formatos binarios heredados (`.sav`) y analizándose mediante scripts manuales poco reproducibles. Aportar una arquitectura abierta, medida empíricamente y respaldada por un conjunto de datos con DOI en Zenodo resuelve una brecha vigente de transparencia y eficiencia computacional.
+
+---
+
+### IV. Propuesta preliminar del artículo
+
+#### 4.1 Título preliminar
+*Arquitectura reproducible en un solo nodo para la ingesta y análisis OLAP de microdatos censales SPSS mediante Rust, Apache DataFusion y DuckDB: validación con el IV CENAGRO de Nicaragua*
+
+*(El título es provisional y podrá modificarse durante el proceso de escritura.)*
+
+#### 4.2 Delimitación temática
+* **Tema general:** Ingeniería de datos reproducible y procesamiento analítico de microdatos censales en un solo nodo.
+* **Aspecto específico:** Diseño, implementación y evaluación de rendimiento y trazabilidad de un pipeline unificado en Rust (`ambers` + Apache DataFusion) acoplado a DuckDB y Typst para transformar archivos binarios `.sav` en almacenes columnares y figuras científicas auditables.
+* **Población o unidad de análisis:** `262,546` Explotaciones Agropecuarias (EA) y `394,068` registros de parcelas del universo censal procesado, junto con los artefactos y tiempos de ejecución del pipeline.
+* **Contexto territorial o institucional:** República de Nicaragua; microdatos oficiales del Instituto Nacional de Información de Desarrollo (INIDE) y el Ministerio Agropecuario y Forestal (MAGFOR), desarrollados desde la UNAN-Managua.
+* **Período, cuando corresponda:** Datos censales correspondientes al año agrícola 2010–2011 (IV CENAGRO, levantado entre mayo y junio de 2011) y arquitectura tecnológica ejecutada y validada en 2026.
+
+**Redacción del tema delimitado:**  
+Diseño y validación empírica de una arquitectura reproducible en un solo nodo basada en Rust (`ambers` y Apache DataFusion), almacenamiento columnar Parquet, DuckDB y Typst para la ingesta, normalización y análisis OLAP de los microdatos binarios `.sav` de `262,546` explotaciones agropecuarias del IV Censo Nacional Agropecuario (2011) de Nicaragua.
+
+---
+
+### V. Identificación preliminar del problema
+
+**Redacción:**  
+En América Latina, una proporción sustancial de los censos y encuestas nacionales oficiales continúa publicándose en formatos binarios propietarios heredados como SPSS (`.sav`), lo que dificulta la interoperabilidad abierta, exige lecturas orientadas a filas y conlleva pérdida frecuente de metadatos semánticos al migrar hacia entornos analíticos modernos. Aunque la literatura y la práctica en ingeniería de datos disponen de estándares columnares abiertos como Apache Arrow y Parquet, así como de motores analíticos embebidos como Apache DataFusion y DuckDB, las implementaciones habituales sobre microdatos censales suelen depender de scripts exploratorios en Python o R difíciles de auditar, con entornos mixtos frágiles y sin trazabilidad automatizada desde el archivo binario original hasta las figuras publicadas. En Nicaragua, si bien existen estudios agrarios y tabulados oficiales del IV Censo Nacional Agropecuario (IV CENAGRO 2011), persiste el vacío metodológico de contar con una arquitectura abierta, tipada y reproducible en un solo nodo que integre la decodificación directa de archivos `.sav`, la unión relacional de explotaciones y parcelas y la exportación determinista de indicadores hacia manuscritos científicos. Esta investigación aborda dicho vacío mediante el diseño y validación empírica del CLI `cenagro-cli` en Rust acoplado a DuckDB y Typst, demostrando la transformación completa de `262,546` explotaciones agropecuarias en segundos con reproducibilidad integral.
+
+---
+
+### VI. Justificación preliminar de relevancia científica
+
+**Redacción:**  
+La relevancia científica de esta propuesta radica en formalizar y validar empíricamente un patrón metodológico para la reproducibilidad integral de microdatos estadísticos oficiales en un solo nodo computacional, cerrando la brecha entre la preservación archivística de archivos `.sav` y la analítica columnar moderna. Al consolidar la descarga, la decodificación binaria con preservación de diccionarios en JSON (`ambers`), la transformación vectorizada en memoria (`Apache DataFusion`) y la consulta OLAP (`DuckDB`) dentro de un flujo contenerizado y determinista, el estudio aporta evidencia medible de que no es necesario recurrir a infraestructura distribuida ni a licencias propietarias para auditar censos nacionales completos. En el plano académico, el trabajo ofrece a la comunidad de Ingeniería en Ciencias de Datos una arquitectura de referencia abierta —respaldada por código fuente público y un conjunto de datos normalizado con identificador permanente en Zenodo— que puede replicarse en tesis, asignaturas y proyectos de investigación aplicada. El tema mantiene plena actualidad frente a las exigencias internacionales de ciencia abierta, transparencia algorítmica y trazabilidad de datos en publicaciones científicas. Su utilidad social y profesional alcanza directamente a institutos nacionales de estadística (como el INIDE), investigadores agrarios, analistas de políticas públicas y equipos técnicos con presupuestos de cómputo limitados, quienes podrán adoptar esta metodología para convertir encuestas heredadas en activos analíticos verificables y reutilizables.
+
+---
+
+### VII. Objetivo general preliminar
+
+**Objetivo:**  
+Diseñar y validar una arquitectura analítica reproducible en un solo nodo basada en Rust (`ambers` y Apache DataFusion), almacenamiento columnar Parquet y DuckDB para la ingesta, transformación relacional y generación auditable de resultados científicos a partir de microdatos censales SPSS, tomando como caso de validación el IV CENAGRO 2011 de Nicaragua.
+
+---
+
+### VIII. Exploración inicial de revistas científicas
+
+| Criterio | Revista 1 | Revista 2 | Revista 3 |
+| :--- | :--- | :--- | :--- |
+| **Nombre** | *Enfoque UTE* | *Revista Científica Estelí* | *Nexo Revista Científica* |
+| **Institución editora** | Universidad UTE | UNAN-Managua (FAREM-Estelí) | Universidad Nacional de Ingeniería (UNI) |
+| **País** | Ecuador | Nicaragua | Nicaragua |
+| **Área temática** | Ingeniería y Tecnología (Ciencias de la Computación e Ingeniería Agrícola) | Multidisciplinaria (tecnología, medio ambiente y desarrollo humano) | Ciencias de la Ingeniería y Tecnología |
+| **Enfoque y alcance** | Artículos técnico-científicos con rigor metodológico y aporte aplicado en ingeniería | Investigaciones científicas y sistematizaciones con impacto nacional y regional | Investigaciones originales en ingeniería, arquitectura, tecnología y sistemas aplicados |
+| **Tipo de artículo aceptado** | Artículos originales de investigación (5,500–6,500 palabras) y revisión; plantilla Word o LaTeX | Artículos científicos originales (15–20 páginas en Word `.docx`) | Artículos científicos originales y de revisión (Word `.doc`/`.docx`) |
+| **Indexación/directorios** | SciELO, Web of Science (ESCI), Redalyc, DOAJ, Latindex Catálogo 2.0 | Latindex Catálogo 2.0, DOAJ, CAMJOL, Dialnet, REDIB, AmeliCA | DOAJ, Latindex Catálogo, CAMJOL, Dialnet, BIBLAT, Periódica |
+| **Idioma** | Español e inglés | Español | Español (resumen en español e inglés) |
+| **Pertinencia para mi artículo** | **Alta** (Acceso Abierto Diamante, $0 APC; cubre computación y agro) | **Alta** (Acceso Abierto Diamante, $0 APC; alineación institucional directa) | **Alta** (Acceso Abierto Diamante, $0 APC; especializada en ingeniería en Nicaragua) |
+
+#### 8.1 Revista seleccionada preliminarmente
+**Nombre:** *Enfoque UTE* (Universidad UTE, Ecuador), manteniendo a *Revista Científica Estelí* (UNAN-Managua) como alternativa nacional/institucional directa.
+
+#### 8.2 Justificación de la selección
+Existe una correspondencia directa entre el artículo propuesto y el enfoque de *Enfoque UTE*, ya que la revista publica investigaciones técnico-científicas en **Ciencias de la Computación/Informática** e **Ingeniería Agrícola**, exactamente la intersección disciplinaria de nuestro trabajo. Además, ofrece acceso abierto diamante ($0 de costo por procesamiento), acepta manuscritos en español, cuenta con sólida indexación internacional (SciELO, Web of Science ESCI, Redalyc y DOAJ) y admite envío mediante plantilla oficial en LaTeX o Word, lo cual se adapta a nuestro flujo de trabajo reproducible desde código.
+
+---
+
+### IX. Definición inicial del enfoque del manuscrito
+
+**Marque el enfoque predominante:**
+- [ ] Artículo de investigación empírica
+- [ ] Estudio de caso
+- [ ] Análisis comparativo
+- [ ] Evaluación de intervención
+- [x] Análisis metodológico
+- [ ] Sistematización con sustento investigativo
+- [ ] Revisión de literatura
+- [ ] Otro: 
+
+#### Mensaje científico central del artículo
+El principal mensaje que deseo comunicar mediante este artículo es: **que es posible transformar microdatos censales masivos heredados en formato SPSS (`.sav`) en conocimiento científico auditable y reproducible en pocos segundos desde un único nodo, integrando herramientas modernas de sistemas y analítica columnar (Rust, Apache DataFusion, Parquet, DuckDB y Typst) sin depender de clústeres distribuidos ni flujos manuales opacos.**
+
+#### Aporte esperado
+Proveer una arquitectura de referencia abierta, contenerizada y replicable (`cenagro-cli` + almacén DuckDB + exportación determinista hacia figuras científicas), empíricamente evaluada sobre las `262,546` explotaciones agropecuarias del IV CENAGRO 2011 de Nicaragua y vinculada a un conjunto de datos abierto con DOI permanente en Zenodo.
+
+---
+
+### X. Fuentes científicas iniciales
+
+1. Asamblea Nacional de la República de Nicaragua. (2007). *Ley No. 640: Ley Creadora del Banco de Fomento a la Producción (PRODUZCAMOS)*. La Gaceta, Diario Oficial, No. 223, 20 de noviembre de 2007.
+2. Boucher, S. R., Barham, B. L., & Carter, M. R. (2005). The impact of “market-friendly” reforms on credit and land markets in Honduras and Nicaragua. *World Development*, 33(1), 107–128. https://doi.org/10.1016/j.worlddev.2004.09.004
+3. Boucher, S. R., Carter, M. R., & Guirkinger, C. (2008). Risk rationing and wealth effects in credit markets: Theory and implications for agricultural development. *American Journal of Agricultural Economics*, 90(2), 409–423. https://doi.org/10.1111/j.1467-8276.2007.01116.x
+4. Feder, G., Lau, L. J., Lin, J. Y., & Luo, X. (1990). The relationship between credit and productivity in Chinese agriculture: A microeconomic model of disequilibrium. *American Journal of Agricultural Economics*, 72(5), 1151–1157. https://doi.org/10.2307/1242524
+5. Gobierno de Reconciliación y Unidad Nacional. (2021). *Plan Nacional de Lucha contra la Pobreza para el Desarrollo Humano 2022-2026*. Gobierno de Reconciliación y Unidad Nacional.
+6. Instituto Nacional de Información de Desarrollo (INIDE) & Ministerio Agropecuario y Forestal (MAGFOR). (2013). *IV Censo Nacional Agropecuario (IV CENAGRO): Aspectos metodológicos*. INIDE.
+7. Lin, B. B. (2011). Resilience in agriculture through crop diversification: Adaptive management for environmental change. *BioScience*, 61(3), 183–193. https://doi.org/10.1525/bio.2011.61.3.4
+8. Miranda Pérez, J. D. (2026). *Processed Dataset: CENAGRO 2011 (Nicaragua) - Agricultural Financing and Labor Impact* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20652059
+9. Seven, Ü., & Tumen, S. (2020). Agricultural credits and agricultural productivity: Cross-country evidence. *The Singapore Economic Review*, 65(supp01), 161–183. https://doi.org/10.1142/s0217590820440014
+
+*(Nota: Al redactar el manuscrito en `paper/article/`, estas fuentes iniciales se complementarán con referencias técnicas primarias verificadas de Apache Arrow/DataFusion, DuckDB y publicación reproducible, y se ajustará el formato final al estilo IEEE si el envío definitivo se realiza a Enfoque UTE.)*
+
+---
+
+### XI. Revisión ética y de originalidad
+
+| Pregunta de control | Sí | No | Debo revisar |
+| :--- | :---: | :---: | :---: |
+| ¿Las ideas provenientes de otros autores están citadas? | ☑ | ☐ | ☐ |
+| ¿Las citas tienen su correspondiente referencia? | ☑ | ☐ | ☐ |
+| ¿He evitado copiar fragmentos sin atribución? | ☑ | ☐ | ☐ |
+| ¿Tengo derecho o autorización para utilizar los datos? | ☑ | ☐ | ☐ |
+| ¿He considerado posibles acuerdos de autoría? | ☑ | ☐ | ☐ |
+| ¿Revisé la originalidad del texto? | ☐ | ☐ | ☑ |
+| ¿Analicé críticamente las coincidencias identificadas? | ☐ | ☐ | ☑ |
+
+---
+
+### XII. Autovaloración final
+
+* **Fortaleza principal de mi propuesta:**  
+  Cuenta con una implementación tecnológica real, contenerizada y verificada en ejecución (`cenagro-cli` + DuckDB + Typst), métricas reales reproducibles sobre `262,546` explotaciones agropecuarias y un conjunto de datos ya depositado con DOI en Zenodo.
+* **Aspecto que necesito fortalecer:**  
+  Incorporar literatura técnica primaria (artículos revisados por pares de DuckDB, Apache Arrow/DataFusion y reproducibilidad computacional), diseñar un experimento comparativo de rendimiento/memoria (benchmark frente a un enfoque tradicional en SPSS/Python) y definir el flujo de exportación limpia desde Typst hacia la plantilla oficial de la revista seleccionada.
+* **Duda que deseo plantear durante el encuentro de acompañamiento:**  
+  Para el envío a una revista como *Enfoque UTE* (que solicita plantilla oficial en LaTeX o Word y estilo IEEE) o *Revista Científica Estelí* (Word y APA 7.ª), ¿qué criterios recomiendan priorizar al decidir entre una revista regional de ingeniería en IEEE y una revista institucional multidisciplinaria en APA 7.ª cuando el trabajo parte de un proyecto integrador universitario?
+
+---
+
+### Forma de entrega
+* Documento guardado para revisión interna en `docs/plantilla-diagnostico-potencial-publicable.md`.
+* Para la entrega oficial en el LMS, exportar o copiar con la nomenclatura solicitada: **`Producto1_SuNombre`** (por ejemplo, `Producto1_JoseMiranda.docx` o `.pdf` según habilite la plataforma).

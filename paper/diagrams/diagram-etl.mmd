@@ -9,7 +9,7 @@ flowchart LR
     subgraph RustPipeline["<b>Motor de Transformación en Rust (Apache DataFusion)</b>"]
         B["<b>Seguridad de Memoria:</b><br/>Zero-GC & Type-Safe"]:::rust
         C["<b>Downcasting:</b><br/>Enteros mínimos (i8 / i16)"]:::opt
-        D["<b>Dictionary Encoding:</b><br/>Cadenas categóricas a índices"]:::opt
+        D["<b>Compresión Columnar:</b><br/>Parquet Zstd (7.0 MB)"]:::opt
     end
 
     E[("<b>Apache Parquet</b><br/>• Compresión Columnar Snappy<br/>• 10 MB en disco (-90%)<br/>• Projection Pushdown")]:::parquet

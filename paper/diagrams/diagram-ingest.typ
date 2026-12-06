@@ -41,7 +41,7 @@
   )
 }
 
-/// Diagrama de flujo de Ingesta y Desacoplamiento Censal (SPSS -> Python -> Parquet + Codebook)
+/// Diagrama de flujo de Ingesta y Desacoplamiento Censal (SPSS -> Rust ambers -> Parquet + Codebook)
 #let diagram-ingest(spacing: (40pt, 14pt)) = {
   diagram(
     spacing: spacing,
@@ -56,9 +56,9 @@
     ),
     ingest-node(
       (1, 0.5),
-      logo: image("../images/presentation/logos/python.svg"),
-      title: [Python (pyreadstat)],
-      subtitle: [Script de extracción e ingesta],
+      logo: image("../images/presentation/logos/rust.svg"),
+      title: [Rust (ambers)],
+      subtitle: [Ingesta binaria en cenagro-cli],
       accent: color-title,
       fill: rgb("#fbfafc"),
       name: <py>,

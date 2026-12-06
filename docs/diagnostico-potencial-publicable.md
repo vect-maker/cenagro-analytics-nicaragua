@@ -39,7 +39,7 @@ Diagnostica el potencial publicable de una investigación, tesis, proyecto o exp
 #### Momento 2. Analice el potencial publicable
 
 **Sobre la base investigativa**
-* **¿Problema claramente identificado?** Sí: los censos nacionales suelen publicarse en archivos binarios heredados SPSS (`.sav`) de gran ancho (`380` columnas) cuyo procesamiento con herramientas tradicionales es lento, dependiente de licencias propietarias y difícil de reproducir.
+* **¿Problema claramente identificado?** Sí: los censos nacionales suelen publicarse en archivos binarios heredados SPSS (`.sav`) de gran ancho (`380` columnas) cuyo procesamiento con herramientas tradicionales suele depender de licencias propietarias, flujos manuales difíciles de auditar y entornos poco reproducibles en un solo nodo.
 * **¿Datos y evidencias suficientes?** Sí: métricas de ejecución reales sobre el universo censal completo (`262,546` registros de explotaciones y `394,068` registros de parcelas convertidos a Parquet en Rust y transformados en `~7.4s`), además de la validación empírica de seis indicadores agrarios en DuckDB.
 * **¿Aportan información relevante?** Sí: demuestran que un flujo contenerizado sin dependencias C (`cenagro-cli` con `ambers` + `Apache DataFusion` + `DuckDB`) procesa censos completos en hardware de consumo estándar (`Intel Core i7`, `16 GB RAM`) sin clústeres distribuidos.
 * **¿Vigencia e interés académico?** Sí: responde directamente al movimiento de ciencia abierta, reproducibilidad computacional y modernización de la gestión pública basada en datos.
@@ -74,7 +74,7 @@ Los censos nacionales en América Latina suelen distribuirse en archivos binario
 
 #### Momento 5. Argumente la relevancia científica
 
-La relevancia científica del trabajo reside en demostrar metodológicamente que la reproducibilidad integral de microdatos censales masivos —desde la fuente binaria original hasta las figuras científicas y el portal analítico— puede alcanzarse en una computadora portátil estándar mediante estándares columnares abiertos (Apache Arrow y Parquet). En el plano académico, aporta una arquitectura de referencia para la Ingeniería en Ciencias de Datos que elimina dependencias mixtas frágiles al consolidar la ingesta, transformación y validación en un único binario tipado en Rust (`cenagro-cli`), acompañado de código versionado y un conjunto de datos normalizado con DOI permanente en Zenodo. El problema mantiene plena actualidad ante la necesidad de los institutos estadísticos y universidades de publicar análisis transparentes y auditables con presupuestos computacionales limitados. Los resultados benefician directamente a investigadores en ciencia de datos aplicada, ingenieros de datos, institutos nacionales de estadística (como INIDE), organismos públicos del sector agropecuario y comunidades de ciencia abierta que requieren procesar encuestas y censos heredados de manera rápida y replicable.
+La relevancia científica del trabajo reside en demostrar metodológicamente que la reproducibilidad integral de microdatos censales masivos —desde la fuente binaria original hasta las figuras científicas y el portal analítico— puede alcanzarse en una computadora portátil estándar mediante estándares columnares abiertos (Apache Arrow y Parquet). En el plano académico, aporta una arquitectura de referencia para la Ingeniería en Ciencias de Datos que elimina dependencias mixtas frágiles al consolidar la ingesta, transformación y validación en un único binario tipado en Rust (`cenagro-cli`), acompañado de código versionado y un conjunto de datos normalizado con DOI permanente en Zenodo. El problema mantiene plena actualidad ante la necesidad de los institutos estadísticos y universidades de publicar análisis transparentes y auditables con presupuestos computacionales limitados. Los resultados benefician directamente a investigadores en ciencia de datos aplicada, ingenieros de datos, institutos nacionales de estadística (como INIDE), organismos públicos del sector agropecuario y comunidades de ciencia abierta que requieren procesar encuestas y censos heredados de manera abierta, verificable y replicable sin infraestructura distribuida.
 
 ---
 
@@ -90,17 +90,17 @@ La relevancia científica del trabajo reside en demostrar metodológicamente que
 
 | Criterio | Revista 1 | Revista 2 | Revista 3 |
 | :--- | :--- | :--- | :--- |
-| **Nombre** | *Revista Científica Estelí* (FAREM-Estelí, UNAN-Managua) | *Enfoque UTE* (Universidad UTE, Ecuador) | *SoftwareX* (Elsevier) |
-| **Área temática** | Multidisciplinaria (tecnología, medio ambiente, desarrollo humano y ciencias sociales) | Ingeniería y Tecnología (incluye Ciencias de la Computación e Ingeniería Agropecuaria) | Software científico reproducible, arquitectura y cómputo abierto |
-| **Alcance** | Nacional (Nicaragua) y latinoamericano | Regional e internacional | Internacional |
-| **Tipo de artículos** | Artículos científicos originales, ensayos y sistematizaciones | Artículos técnico-científicos originales | Artículos breves de software (*Original Software Publication*) |
-| **Indexación o directorios** | Latindex Catálogo 2.0, CAMJOL, DOAJ, Dialnet, Portal UNAN-Managua | SciELO, Web of Science (ESCI), Redalyc, DOAJ, REDIB, Latindex | Scopus, Web of Science (SCIE), DOAJ, Inspec |
-| **Idioma** | Español | Español e inglés | Inglés |
-| **Frecuencia** | Trimestral | Trimestral (con *Online First*) | Publicación continua |
-| **Normas para autores revisadas** | Pendiente de revisión detallada antes del envío | Pendiente de revisión detallada antes del envío | Pendiente de revisión detallada antes del envío |
-| **Pertinencia temática** | **Alta** | **Alta** | **Media-Alta** *(requiere idioma inglés y APC)* |
+| **Nombre** | *Revista Científica Estelí* (FAREM-Estelí, UNAN-Managua) | *Enfoque UTE* (Universidad UTE, Ecuador) | *Nexo Revista Científica* (UNI, Nicaragua) |
+| **Área temática** | Multidisciplinaria (tecnología, medio ambiente, desarrollo humano y ciencias sociales) | Ingeniería y Tecnología (incluye Ciencias de la Computación e Ingeniería Agropecuaria) | Ciencias de la Ingeniería y Tecnología |
+| **Alcance** | Nacional (Nicaragua) y latinoamericano | Regional e internacional | Nacional (Nicaragua) y centroamericano |
+| **Tipo de artículos** | Artículos científicos originales, ensayos y sistematizaciones | Artículos técnico-científicos originales | Artículos científicos originales y de revisión |
+| **Indexación o directorios** | Latindex Catálogo 2.0, CAMJOL, DOAJ, Dialnet, Portal UNAN-Managua | SciELO, Web of Science (ESCI), Redalyc, DOAJ, REDIB, Latindex | DOAJ, Latindex Catálogo, CAMJOL, Dialnet, BIBLAT, Periódica |
+| **Idioma** | Español | Español e inglés | Español |
+| **Frecuencia** | Trimestral | Trimestral (con *Online First*) | Semestral |
+| **Normas para autores revisadas** | Revisadas (Word `.docx`, Times New Roman 12 pt, APA 7.ª, 15–20 págs.) | Revisadas (Word `.docx` o LaTeX `.tex`, IEEE, 5,500–6,500 palabras) | Revisadas (Word `.doc`/`.docx`, COPE/CRediT) |
+| **Pertinencia temática** | **Alta** | **Alta** | **Alta** |
 
-**Selección preliminar y justificación:** Se selecciona preliminarmente ***Enfoque UTE*** como objetivo principal de alcance internacional en español/acceso abierto diamante (indexada en SciELO, Web of Science ESCI, Redalyc y DOAJ, y que cubre explícitamente Ciencias de la Computación e Ingeniería Agropecuaria), manteniendo ***Revista Científica Estelí*** (UNAN-Managua) como alternativa institucional/nacional directa. Si se decide redactar una versión en inglés centrada en el paquete `cenagro-cli`, ***SoftwareX*** constituye la opción internacional especializada en software científico.
+**Selección preliminar y justificación:** Se selecciona preliminarmente ***Enfoque UTE*** como objetivo principal de alcance internacional en español/acceso abierto diamante (indexada en SciELO, Web of Science ESCI, Redalyc y DOAJ, y que cubre explícitamente Ciencias de la Computación e Ingeniería Agropecuaria), manteniendo ***Revista Científica Estelí*** (UNAN-Managua) y ***Nexo Revista Científica*** (UNI) como alternativas nacionales de acceso abierto diamante ($0 APC).
 
 ---
 
