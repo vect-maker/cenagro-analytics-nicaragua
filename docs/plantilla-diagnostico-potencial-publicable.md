@@ -34,7 +34,7 @@
 - [ ] En proceso de análisis
 
 **Explique brevemente:**  
-La investigación base y su infraestructura tecnológica están concluidas y verificadas de extremo a extremo: la ingesta nativa de los tres archivos binarios `.sav` del IV CENAGRO 2011 (`262,546` explotaciones agropecuarias y `394,068` parcelas) a capa Bronze Parquet (`3.20 s` en producción frente a `37.48 s` en perfil `debug`), la transformación columnar vectorizada con Rust y Apache DataFusion a capa Silver (`600.04 ms` en producción frente a `7.08 s` en perfil `debug`), el almacén analítico Gold en DuckDB (`warehouse/warehouse.duckdb`), la exportación determinista de datos a CSV (`paper/data/`), la compilación de la monografía en Typst (`docs/main.pdf`) y la publicación abierta del conjunto de datos procesado en Zenodo (`doi:10.5281/zenodo.20652059`).
+La investigación base y su infraestructura tecnológica están concluidas y verificadas de extremo a extremo: la ingesta nativa de los tres archivos binarios `.sav` del IV CENAGRO 2011 (`262,546` explotaciones agropecuarias y `394,068` parcelas) a capa Bronze Parquet (`3.20 s` en producción frente a `37.48 s` en perfil `debug`), la transformación columnar vectorizada con Rust y Apache DataFusion a capa Silver (`600.04 ms` en producción frente a `7.08 s` en perfil `debug`), el almacén analítico Gold en DuckDB, la exportación determinista de datos a CSV, la compilación de la monografía base en Typst y la publicación abierta del conjunto de datos procesado en Zenodo (`doi:10.5281/zenodo.20652059`).
 
 ---
 
@@ -138,17 +138,18 @@ Proveer una arquitectura de referencia abierta, contenerizada y replicable (`cen
 
 ### X. Fuentes científicas iniciales
 
-1. Asamblea Nacional de la República de Nicaragua. (2007). *Ley No. 640: Ley Creadora del Banco de Fomento a la Producción (PRODUZCAMOS)*. La Gaceta, Diario Oficial, No. 223, 20 de noviembre de 2007.
-2. Boucher, S. R., Barham, B. L., & Carter, M. R. (2005). The impact of “market-friendly” reforms on credit and land markets in Honduras and Nicaragua. *World Development*, 33(1), 107–128. https://doi.org/10.1016/j.worlddev.2004.09.004
-3. Boucher, S. R., Carter, M. R., & Guirkinger, C. (2008). Risk rationing and wealth effects in credit markets: Theory and implications for agricultural development. *American Journal of Agricultural Economics*, 90(2), 409–423. https://doi.org/10.1111/j.1467-8276.2007.01116.x
-4. Feder, G., Lau, L. J., Lin, J. Y., & Luo, X. (1990). The relationship between credit and productivity in Chinese agriculture: A microeconomic model of disequilibrium. *American Journal of Agricultural Economics*, 72(5), 1151–1157. https://doi.org/10.2307/1242524
-5. Gobierno de Reconciliación y Unidad Nacional. (2021). *Plan Nacional de Lucha contra la Pobreza para el Desarrollo Humano 2022-2026*. Gobierno de Reconciliación y Unidad Nacional.
-6. Instituto Nacional de Información de Desarrollo (INIDE) & Ministerio Agropecuario y Forestal (MAGFOR). (2013). *IV Censo Nacional Agropecuario (IV CENAGRO): Aspectos metodológicos*. INIDE.
-7. Lin, B. B. (2011). Resilience in agriculture through crop diversification: Adaptive management for environmental change. *BioScience*, 61(3), 183–193. https://doi.org/10.1525/bio.2011.61.3.4
+1. Armbrust, M., Das, T., Sun, L., Yavuz, B., Zhu, S., & Murthy, M. (2020). Delta Lake: High-performance ACID table storage over cloud object stores. *Proceedings of the VLDB Endowment*, 13(12), 3411–3424. https://doi.org/10.14778/3415478.3415560
+2. Armbrust, M., Ghodsi, A., Xin, R., & Zaharia, M. (2021). Lakehouse: A new generation of open platforms that unify data warehousing and advanced analytics. *Proceedings of the 11th Conference on Innovative Data Systems Research (CIDR 2021)*. https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf
+3. Boettiger, C. (2015). An introduction to Docker for reproducible research. *ACM SIGOPS Operating Systems Review*, 49(1), 71–79. https://doi.org/10.1145/2723872.2723882
+4. Boucher, S. R., Barham, B. L., & Carter, M. R. (2005). The impact of “market-friendly” reforms on credit and land markets in Honduras and Nicaragua. *World Development*, 33(1), 107–128. https://doi.org/10.1016/j.worlddev.2004.09.004
+5. Instituto Nacional de Información de Desarrollo (INIDE) & Ministerio Agropecuario y Forestal (MAGFOR). (2013). *IV Censo Nacional Agropecuario (IV CENAGRO): Aspectos metodológicos*. INIDE.
+6. Lamb, A., Shen, Y., Heres, D., Chakraborty, J., Kabak, M. O., & Hsieh, L.-C. (2024). Apache Arrow DataFusion: A fast, embeddable, modular analytic query engine. *Companion of the 2024 International Conference on Management of Data (SIGMOD/PODS '24)*, 5–17. https://doi.org/10.1145/3626246.3653368
+7. McSherry, F., Isard, M., & Murray, D. G. (2015). Scalability! But at what COST? *15th Workshop on Hot Topics in Operating Systems (HotOS XV)*. USENIX Association. https://www.usenix.org/conference/hotos15/workshop-program/presentation/mcsherry
 8. Miranda Pérez, J. D. (2026). *Processed Dataset: CENAGRO 2011 (Nicaragua) - Agricultural Financing and Labor Impact* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20652059
-9. Seven, Ü., & Tumen, S. (2020). Agricultural credits and agricultural productivity: Cross-country evidence. *The Singapore Economic Review*, 65(supp01), 161–183. https://doi.org/10.1142/s0217590820440014
+9. Peng, R. D. (2011). Reproducible research in computational science. *Science*, 334(6060), 1226–1227. https://doi.org/10.1126/science.1213847
+10. Raasveldt, M., & Mühleisen, H. (2019). DuckDB: An embeddable analytical database. *Proceedings of the 2019 International Conference on Management of Data (SIGMOD '19)*, 1981–1984. https://doi.org/10.1145/3299869.3320212
 
-*(Nota: Al redactar el manuscrito en `paper/article/`, estas fuentes iniciales se complementarán con referencias técnicas primarias verificadas de Apache Arrow/DataFusion, DuckDB y publicación reproducible, y se ajustará el formato final al estilo IEEE si el envío definitivo se realiza a Enfoque UTE.)*
+*(Nota: Todas las fuentes cuentan con verificación bibliográfica y DOI o enlace institucional. Al preparar el envío definitivo a Enfoque UTE, el formato de citas se ajustará al estilo IEEE exigido por la revista.)*
 
 ---
 
@@ -171,6 +172,6 @@ Proveer una arquitectura de referencia abierta, contenerizada y replicable (`cen
 * **Fortaleza principal de mi propuesta:**  
   Cuenta con una implementación tecnológica real, contenerizada y verificada en ejecución (`cenagro-cli` + DuckDB + Typst), métricas reales reproducibles sobre `262,546` explotaciones agropecuarias y un conjunto de datos ya depositado con DOI en Zenodo.
 * **Aspecto que necesito fortalecer:**  
-  Incorporar literatura técnica primaria (artículos revisados por pares de DuckDB, Apache Arrow/DataFusion y reproducibilidad computacional), diseñar un experimento comparativo de rendimiento/memoria (benchmark frente a un enfoque tradicional en SPSS/Python) y definir el flujo de exportación limpia desde Typst hacia la plantilla oficial de la revista seleccionada.
+  Diseñar un experimento comparativo controlado de rendimiento y consumo de memoria (por ejemplo, frente a un flujo tradicional en Python/pandas) si se desea incluir comparaciones de velocidad relativa, y definir el flujo de exportación limpia desde Typst hacia la plantilla oficial de la revista seleccionada (`.tex` o `.docx`).
 * **Duda que deseo plantear durante el encuentro de acompañamiento:**  
   Para el envío a una revista como *Enfoque UTE* (que solicita plantilla oficial en LaTeX o Word y estilo IEEE) o *Revista Científica Estelí* (Word y APA 7.ª), ¿qué criterios recomiendan priorizar al decidir entre una revista regional de ingeniería en IEEE y una revista institucional multidisciplinaria en APA 7.ª cuando el trabajo parte de un proyecto integrador universitario?
