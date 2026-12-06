@@ -11,6 +11,7 @@ analytics/sources/warehouse/*.wal
 **/repomix-output.xml
 
 # Typst output and visual comparison artifacts
+paper/artifacts/
 paper/comparison/
 paper/preview/
 

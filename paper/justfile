@@ -22,10 +22,11 @@ run-typst *args="":
         -w /app \
         typst-runtime:dev {{args}}
 
-# Export paper CSVs from DuckDB and compile monograph, abstract, and slides
+# Export paper CSVs from DuckDB, render 300 dpi PNG artifacts, and compile monograph, abstract, and slides
 [no-cd]
 compile:
     just paper export-data
+    just paper render-artifacts
     just paper compile-monograph
     just paper compile-abstract
     just paper compile-slides
@@ -34,12 +35,14 @@ compile:
 [no-cd]
 compile-monograph:
     mkdir -p docs
+    [ -d paper/artifacts ] || just paper render-artifacts
     just paper run-typst compile --root paper paper/monograph/main.typ docs/main.pdf
 
 # Compile the scientific article to docs/article.pdf
 [no-cd]
 compile-article:
     mkdir -p docs
+    [ -d paper/artifacts ] || just paper render-artifacts
     just paper run-typst compile --root paper paper/article/article.typ docs/article.pdf
 
 # Compile the JUDC abstract form to docs/abstract.pdf
@@ -52,7 +55,17 @@ compile-abstract:
 [no-cd]
 compile-slides:
     mkdir -p docs
+    [ -d paper/artifacts ] || just paper render-artifacts
     just paper run-typst compile --root paper --font-path paper/fonts paper/slides/slides.typ docs/slides.pdf
+
+# Render all standalone chart & diagram artifacts into paper/artifacts/ as 300 dpi PNGs
+[no-cd]
+render-artifacts:
+    mkdir -p paper/artifacts
+    rm -f paper/artifacts/*.svg paper/artifacts/*.pdf
+    for item in fig1-embudo fig2-fuentes fig3-intensidad fig4-estabilidad fig5-complejidad fig6-vocacion diagram-ingest diagram-etl diagram-warehouse; do \
+        just paper run-typst compile --root paper --font-path paper/fonts --format png --ppi 300 --input item="$item" paper/render-artifact.typ "paper/artifacts/${item}.png"; \
+    done
 
 # Render Mermaid architecture diagrams to PNGs
 [no-cd]

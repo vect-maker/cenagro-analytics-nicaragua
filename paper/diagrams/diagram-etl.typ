@@ -76,7 +76,7 @@
       (2, 0.5),
       logo: image("../images/presentation/logos/parquet.svg"),
       title: [farms.parquet],
-      subtitle: [Consolidado Snappy (7.3 MB)],
+      subtitle: [Consolidado Zstd (7.0 MB)],
       accent: rgb("#198754"),
       fill: rgb("#f0faf3"),
       name: <farms>,

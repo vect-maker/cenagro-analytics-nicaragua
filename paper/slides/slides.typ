@@ -1,11 +1,7 @@
 #import "slides-template.typ": *
-#import "../charts.typ": *
 #import "../metadata.typ": *
 #import "../monograph/content/objectives.typ": *
-#import "../figures.typ": fig-caption, fig-ref
-#import "../diagrams/diagram-ingest.typ": diagram-ingest
-#import "../diagrams/diagram-etl.typ": diagram-etl
-#import "../diagrams/diagram-warehouse.typ": diagram-warehouse
+#import "../figures.typ": fig-caption, fig-ref, fig-image, diagram-image
 
 #show: cenagro-theme.with()
 
@@ -386,7 +382,7 @@
 
 #speaker-marker("B")
 
-#align(center, diagram-ingest())
+#align(center, diagram-image("ingest"))
 
 #v(14pt)
 
@@ -455,7 +451,7 @@
 
 #speaker-marker("B")
 
-#align(center, diagram-etl())
+#align(center, diagram-image("etl"))
 
 #v(14pt)
 
@@ -525,7 +521,7 @@
 
 #speaker-marker("B")
 
-#align(center, diagram-warehouse())
+#align(center, diagram-image("warehouse"))
 
 #v(10pt)
 
@@ -596,14 +592,14 @@
 #slide-dual-chart(
   speaker: "C",
   icon-1: slide-icons.credit-card,
-  chart-fn-1: chart-embudo(),
+  chart-fn-1: fig-image("embudo"),
   caption-1: fig-caption("embudo"),
   stat-1: [15.9% solicitó crédito],
   body-1: [De 262,546 explotaciones censadas, solo 41,756 solicitaron crédito. Sin embargo, la tasa de aprobación bancaria alcanzó un elevado 92.6%.],
   icon-2: slide-icons.dollar-sign,
   stat-2: [52.6% banca privada],
   body-2: [La banca comercial concentró la mayoría de créditos (18,255), seguida por cooperativas (28.2%) y ONGs (7.7%). Canales estatales e informales fueron minoritarios.],
-  chart-fn-2: chart-fuentes(),
+  chart-fn-2: fig-image("fuentes"),
   caption-2: fig-caption("fuentes"),
 )
 
@@ -615,14 +611,14 @@
 #slide-dual-chart(
   speaker: "C",
   icon-1: slide-icons.trending-up,
-  chart-fn-1: chart-intensidad(),
+  chart-fn-1: fig-image("intensidad"),
   caption-1: fig-caption("intensidad"),
   stat-1: [+171.6% en medianas y grandes],
   body-1: [En fincas medianas y grandes con crédito, la intensidad mediana subió a 0.326 trab/Mz frente a 0.120 sin crédito (+33.3% en pequeñas), confirmando absorción laboral.],
   icon-2: slide-icons.clock,
   stat-2: [68.6% empleo estacional],
   body-2: [El 68.6% de las fincas con crédito operó exclusivamente con mano de obra temporal. El crédito dinamizó picos de siembra y cosecha sin formalización contractual.],
-  chart-fn-2: chart-estabilidad(),
+  chart-fn-2: fig-image("estabilidad"),
   caption-2: fig-caption("estabilidad"),
 )
 
@@ -634,14 +630,14 @@
 #slide-dual-chart(
   speaker: "D",
   icon-1: slide-icons.layers,
-  chart-fn-1: chart-complejidad(),
+  chart-fn-1: fig-image("complejidad"),
   caption-1: fig-caption("complejidad"),
   stat-1: [Pico modal en 3 rubros],
   body-1: [El pico más frecuente pasó de 2 rubros sin crédito (25.1%) a 3 rubros con crédito (23.7%), elevando el promedio de 3.36 a 3.65 rubros por finca.],
   icon-2: slide-icons.pie-chart,
   stat-2: [22.9% en cultivos permanentes],
   body-2: [Fincas con crédito destinaron 22.9% de su área a cultivos permanentes (vs. 13.6% sin crédito), reduciendo el ratio pasto-cultivo de 4.18 a 2.71 hacia la intensificación.],
-  chart-fn-2: chart-vocacion(),
+  chart-fn-2: fig-image("vocacion"),
   caption-2: fig-caption("vocacion"),
 )
 

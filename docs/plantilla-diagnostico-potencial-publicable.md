@@ -25,7 +25,7 @@
 - [x] Proyecto de investigación
 - [ ] Estudio institucional
 - [ ] Experiencia académica sistematizada
-- [ ] Otro: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+- [ ] Otro:
 
 #### 2.3 Nivel de avance
 - [x] Concluido
@@ -41,10 +41,10 @@ La investigación base y su infraestructura tecnológica están concluidas y ver
 ### III. Valoración inicial del potencial publicable
 
 #### 3.1 ¿Qué resultados relevantes posee la investigación?
-Posee un pipeline reproducible de alto rendimiento en un solo nodo (`cenagro-cli` en Rust + `ambers` + Apache DataFusion + DuckDB + Typst) que procesa `262,546` fincas y `380` variables en `~7.7 s`, elimina dependencias mixtas frágiles, preserva la trazabilidad de metadatos SPSS y valida empíricamente métricas de financiamiento rural, empleo y diversificación productiva sobre el universo censal.
+Posee un pipeline reproducible en un solo nodo que elimina por completo las dependencias de Python y los entornos mixtos mediante un único binario CLI en Rust (`cenagro-cli` con subcomandos `download`, `ingest` y `transform`), empaquetado en un contenedor OCI ejecutable con Podman o cualquier motor Docker. Integrado con `ambers`, Apache DataFusion, DuckDB y Typst, procesa `262,546` fincas y `380` variables en `~7.7 s`, preserva la trazabilidad de metadatos SPSS y valida métricas de financiamiento rural, empleo y diversificación productiva sobre el universo censal.
 
 #### 3.2 ¿Cuál considera que es el principal aporte de esos resultados?
-Demostrar que una arquitectura *Modern Data Stack* en un solo nodo —basada en almacenamiento columnar abierto (Apache Arrow/Parquet), ejecución contenerizada y compilación científica reproducible— permite transformar microdatos censales heredados en formato SPSS (`.sav`) en hallazgos estadísticos auditables sin requerir clústeres distribuidos ni software estadístico propietario.
+Demostrar que una arquitectura *Modern Data Stack* en un solo nodo (basada en almacenamiento columnar abierto Apache Arrow/Parquet, ejecución contenerizada y compilación científica reproducible) permite transformar microdatos censales heredados en formato SPSS (`.sav`) en hallazgos estadísticos auditables sin requerir clústeres distribuidos ni software estadístico propietario.
 
 #### 3.3 ¿Qué comunidad académica o profesional podría interesarse en ellos?
 Investigadores en ciencia de datos aplicada, ingenieros de datos, especialistas en cómputo reproducible, institutos nacionales de estadística (como el INIDE), economistas agrarios que trabajan con censos públicos y equipos universitarios que requieren procesar grandes encuestas oficiales con recursos computacionales locales limitados.
@@ -83,7 +83,7 @@ En América Latina, una proporción sustancial de los censos y encuestas naciona
 ### VI. Justificación preliminar de relevancia científica
 
 **Redacción:**  
-La relevancia científica de esta propuesta radica en formalizar y validar empíricamente un patrón metodológico para la reproducibilidad integral de microdatos estadísticos oficiales en un solo nodo computacional, cerrando la brecha entre la preservación archivística de archivos `.sav` y la analítica columnar moderna. Al consolidar la descarga, la decodificación binaria con preservación de diccionarios en JSON (`ambers`), la transformación vectorizada en memoria (`Apache DataFusion`) y la consulta OLAP (`DuckDB`) dentro de un flujo contenerizado y determinista, el estudio aporta evidencia medible de que no es necesario recurrir a infraestructura distribuida ni a licencias propietarias para auditar censos nacionales completos. En el plano académico, el trabajo ofrece a la comunidad de Ingeniería en Ciencias de Datos una arquitectura de referencia abierta —respaldada por código fuente público y un conjunto de datos normalizado con identificador permanente en Zenodo— que puede replicarse en tesis, asignaturas y proyectos de investigación aplicada. El tema mantiene plena actualidad frente a las exigencias internacionales de ciencia abierta, transparencia algorítmica y trazabilidad de datos en publicaciones científicas. Su utilidad social y profesional alcanza directamente a institutos nacionales de estadística (como el INIDE), investigadores agrarios, analistas de políticas públicas y equipos técnicos con presupuestos de cómputo limitados, quienes podrán adoptar esta metodología para convertir encuestas heredadas en activos analíticos verificables y reutilizables.
+La relevancia científica de esta propuesta radica en formalizar y validar empíricamente un patrón metodológico para la reproducibilidad integral de microdatos estadísticos oficiales en un solo nodo computacional, cerrando la brecha entre la preservación archivística de archivos `.sav` y la analítica columnar moderna. Al consolidar la descarga, la decodificación binaria con preservación de diccionarios en JSON (`ambers`), la transformación vectorizada en memoria (`Apache DataFusion`) y la consulta OLAP (`DuckDB`) dentro de un flujo contenerizado y determinista, el estudio aporta evidencia medible de que no es necesario recurrir a infraestructura distribuida ni a licencias propietarias para auditar censos nacionales completos. En el plano académico, el trabajo ofrece a la comunidad de Ingeniería en Ciencias de Datos una arquitectura de referencia abierta (respaldada por código fuente público y un conjunto de datos normalizado con identificador permanente en Zenodo) que puede replicarse en tesis, asignaturas y proyectos de investigación aplicada. El tema mantiene plena actualidad frente a las exigencias internacionales de ciencia abierta, transparencia algorítmica y trazabilidad de datos en publicaciones científicas. Su utilidad social y profesional alcanza directamente a institutos nacionales de estadística (como el INIDE), investigadores agrarios, analistas de políticas públicas y equipos técnicos con presupuestos de cómputo limitados, quienes podrán adoptar esta metodología para convertir encuestas heredadas en activos analíticos verificables y reutilizables.
 
 ---
 
@@ -174,9 +174,3 @@ Proveer una arquitectura de referencia abierta, contenerizada y replicable (`cen
   Incorporar literatura técnica primaria (artículos revisados por pares de DuckDB, Apache Arrow/DataFusion y reproducibilidad computacional), diseñar un experimento comparativo de rendimiento/memoria (benchmark frente a un enfoque tradicional en SPSS/Python) y definir el flujo de exportación limpia desde Typst hacia la plantilla oficial de la revista seleccionada.
 * **Duda que deseo plantear durante el encuentro de acompañamiento:**  
   Para el envío a una revista como *Enfoque UTE* (que solicita plantilla oficial en LaTeX o Word y estilo IEEE) o *Revista Científica Estelí* (Word y APA 7.ª), ¿qué criterios recomiendan priorizar al decidir entre una revista regional de ingeniería en IEEE y una revista institucional multidisciplinaria en APA 7.ª cuando el trabajo parte de un proyecto integrador universitario?
-
----
-
-### Forma de entrega
-* Documento guardado para revisión interna en `docs/plantilla-diagnostico-potencial-publicable.md`.
-* Para la entrega oficial en el LMS, exportar o copiar con la nomenclatura solicitada: **`Producto1_SuNombre`** (por ejemplo, `Producto1_JoseMiranda.docx` o `.pdf` según habilite la plataforma).

@@ -1,11 +1,3 @@
-#import "../charts.typ": (
-  chart-embudo,
-  chart-fuentes,
-  chart-intensidad,
-  chart-estabilidad,
-  chart-complejidad,
-  chart-vocacion,
-)
 #import "../metadata.typ": (
   title,
   authors,
@@ -30,7 +22,7 @@
   objetivo-especifico-2,
   objetivo-especifico-3,
 )
-#import "../figures.typ": figures-data
+#import "../figures.typ": figures-data, fig-image, diagrams-data, diagram-image
 
 #set document(
   title: title,
@@ -379,13 +371,13 @@ Debido a que las distribuciones agrarias presentan una extrema asimetría positi
 
 == Arquitectura Tecnológica del Modern Data Stack
 
-El producto integrador desarrollado consiste en una infraestructura analítica desacoplada y reproducible que procesa, modela y divulga los microdatos del CENAGRO 2011. La arquitectura se diseñó bajo el paradigma de _Modern Data Stack_ (MDS), separando estrictamente la capa de almacenamiento columnar inmutable, el motor de transformación vectorizado en memoria y la capa de presentación semántica. Esta separación permitió procesar 262,546 explotaciones y 394,068 parcelas censales en hardware estándar de consumo —ejecutando la ingesta binaria en ~41 s y la transformación vectorizada en ~7.7 s, con consultas analíticas sub-segundo en DuckDB— sin depender de clústeres distribuidos costosos.
+El producto integrador desarrollado consiste en una infraestructura analítica desacoplada y reproducible que procesa, modela y divulga los microdatos del CENAGRO 2011. La arquitectura se diseñó bajo el paradigma de _Modern Data Stack_ (MDS), separando estrictamente la capa de almacenamiento columnar inmutable, el motor de transformación vectorizado en memoria y la capa de presentación semántica. Esta separación permitió procesar 262,546 explotaciones y 394,068 parcelas censales en hardware estándar de consumo (ejecutando la ingesta binaria en ~41 s y la transformación vectorizada en ~7.7 s, con consultas analíticas sub-segundo en DuckDB) sin depender de clústeres distribuidos costosos.
 
-Desde el punto de vista metodológico, la arquitectura ofrece una alternativa abierta, gratuita y reproducible frente al ecosistema tradicional de archivos `.sav` (SPSS). Si bien el formato `.sav` cumplió históricamente un rol valioso en la distribución de encuestas estadísticas, su flujo habitual depende de software propietario de pago y esquemas orientados a filas. En contraste, la combinación de estándares abiertos columnares (Apache Arrow y Parquet) con motores embebidos (Rust, Apache DataFusion y DuckDB) permite que cualquier investigador audite y replique el procesamiento sin costos de licencia. Asimismo, aunque existen motores distribuidos multi-nodo como Apache Spark —e incluso extensiones distribuidas sobre DataFusion como Ballista— para volúmenes masivos a escala de clúster, este proyecto opta deliberadamente por aprovechar al máximo las capacidades paralelas y vectorizadas de un único nodo (una computadora portátil o de escritorio estándar), evitando la sobrecarga operativa de un clúster distribuido para conjuntos censales de cientos de miles de registros.
+Desde el punto de vista metodológico, la arquitectura ofrece una alternativa abierta, gratuita y reproducible frente al ecosistema tradicional de archivos `.sav` (SPSS). Si bien el formato `.sav` cumplió históricamente un rol valioso en la distribución de encuestas estadísticas, su flujo habitual depende de software propietario de pago y esquemas orientados a filas. En contraste, la combinación de estándares abiertos columnares (Apache Arrow y Parquet) con motores embebidos (Rust, Apache DataFusion y DuckDB) permite que cualquier investigador audite y replique el procesamiento sin costos de licencia. Asimismo, aunque existen motores distribuidos multi-nodo como Apache Spark (e incluso extensiones distribuidas sobre DataFusion como Ballista) para volúmenes masivos a escala de clúster, este proyecto opta deliberadamente por aprovechar al máximo las capacidades paralelas y vectorizadas de un único nodo (una computadora portátil o de escritorio estándar), evitando la sobrecarga operativa de un clúster distribuido para conjuntos censales de cientos de miles de registros.
 
 == Pipeline ETL y Procesamiento Vectorizado en Rust
 
-El núcleo de transformación de datos se implementó en el lenguaje de programación de sistemas Rust, utilizando el motor de consulta vectorizado Apache DataFusion y el estándar de memoria Apache Arrow. El pipeline opera en tres fases:
+Si bien Python constituye una herramienta sobresaliente para el prototipado rápido y el análisis exploratorio (e incluso dispone de bibliotecas modernas respaldadas por Rust como Polars), cuando se prioriza el mínimo consumo de memoria, la ausencia de entornos virtuales externos y la distribución en un único artefacto ejecutable, resulta ventajoso migrar hacia motores nativos en Rust o DuckDB. Durante el diseño del componente en Rust también se evaluó el uso directo de la biblioteca Polars; sin embargo, fue descartada debido a la rápida volatilidad de su API en Rust y a limitaciones en su documentación nativa frente a su contraparte en Python. En su lugar, se adoptó Apache DataFusion por su estabilidad, su respaldo institucional bajo la Apache Software Foundation y la confianza que ofrece su gobernanza abierta para garantizar la compatibilidad a largo plazo. Para eliminar la fragilidad de entornos mixtos y dependencias dispersas (`pyreadstat`, intérpretes y bibliotecas compartidas), el núcleo completo de extracción, ingesta y transformación se consolidó en un único binario CLI compilado en Rust (`cenagro-cli`), utilizando `ambers` para la lectura binaria de `.sav`, Apache DataFusion y el estándar de memoria Apache Arrow. Este binario se empaqueta en un contenedor OCI ejecutado mediante Podman (portátil de forma idéntica en cualquier motor compatible con Docker/OCI) y orquesta secuencialmente todas las etapas mediante subcomandos dedicados (`download`, `ingest` y `transform`). El flujo opera en tres fases:
 + *Ingesta columnar estricta:* Conversión directa de los ficheros de microdatos a tablas Parquet, garantizando compresión eficiente por bloques de columnas.
 + *Tipificación segura y optimización de memoria:* Aplicación de _downcasting_ a tipos de datos enteros mínimos viables (`UInt8` y `UInt16` para códigos geográficos, actividad principal y conteos laborales) junto con compresión columnar `zstd` en Parquet, reduciendo la huella en memoria RAM y en disco.
 + *Desnormalización OLAP:* Construcción de una tabla ancha consolidada (_Wide-Table OLAP_) que integra las variables de crédito, superficie cultivada, inventario pecuario y fuerza laboral en un solo esquema desacoplado.
@@ -415,7 +407,7 @@ Los resultados derivados del procesamiento cuantitativo del universo censal (CEN
 En correspondencia con el primer objetivo específico, se modeló el embudo de acceso al crédito (_Credit Funnel_) para cuantificar la fricción institucional que experimentan los productores agropecuarios al interactuar con el sistema financiero formal e informal.
 
 #figure(
-  chart-embudo(),
+  fig-image("embudo"),
   caption: figures-data.embudo.title
 ) <fig-embudo>
 
@@ -426,7 +418,7 @@ Este contraste empírico desmiente la hipótesis tradicional de que la restricci
 Paralelamente, se analizó la matriz de orígenes de financiamiento para caracterizar la composición institucional de los proveedores de capital en el agro.
 
 #figure(
-  chart-fuentes(),
+  fig-image("fuentes"),
   caption: figures-data.fuentes.title
 ) <fig-fuentes>
 
@@ -441,7 +433,7 @@ Estos datos demuestran que, para la minoría de explotaciones que logran superar
 Para dar respuesta al segundo objetivo específico, se evaluó la Intensidad Laboral (absorción de trabajadores totales por manzana de superficie). Con el propósito de aislar el sesgo de economías de escala y evitar que los minifundios distorsionaran la comparación, la muestra se segmentó rigurosamente por clases de tamaño de explotación, omitiendo el estrato micro (menor a una manzana) en este indicador.
 
 #figure(
-  chart-intensidad(),
+  fig-image("intensidad"),
   caption: figures-data.intensidad.title
 ) <fig-intensidad>
 
@@ -450,7 +442,7 @@ Como se observa en la @fig-intensidad, los resultados confirman que el financiam
 Más allá del volumen absoluto de contratación, se examinó la calidad del empleo a través del Ratio de Trabajo Permanente, midiendo si la liquidez facilita la transición de un esquema estacional (ratio 0.0) hacia relaciones laborales estables (ratio 1.0).
 
 #figure(
-  chart-estabilidad(),
+  fig-image("estabilidad"),
   caption: figures-data.estabilidad.title
 ) <fig-estabilidad>
 
@@ -463,7 +455,7 @@ Esta evidencia demuestra que, si bien el apalancamiento expande de manera notabl
 En correspondencia con el tercer objetivo específico, se contrastó el Índice de Diversificación (conteo de rubros operativos simultáneos) y la composición del uso del suelo para verificar si el capital inyectado permite mitigar el riesgo de monocultivo y superar la extensificación pecuaria.
 
 #figure(
-  chart-complejidad(),
+  fig-image("complejidad"),
   caption: figures-data.complejidad.title
 ) <fig-complejidad>
 
@@ -472,7 +464,7 @@ Al evaluar la distribución en la @fig-complejidad, se evidencia un desplazamien
 Complementariamente, se examinó la transición en la vocación del uso de la tierra a través de la superficie asignada a Cultivos Permanentes frente a Pasto Natural y el Ratio Pasto-Cultivo.
 
 #figure(
-  chart-vocacion(),
+  fig-image("vocacion"),
   caption: figures-data.vocacion.title
 ) <fig-pasto>
 
@@ -566,205 +558,36 @@ A continuación, se describen las principales variables operativas del CENAGRO 2
 
 El siguiente esquema describe el flujo de ingeniería de datos y la arquitectura desacoplada de _Modern Data Stack_ implementada en el proyecto:
 
-#align(center)[
-  #block(
-    width: 100%,
-    stroke: 0.6pt + rgb("#cbd5e1"),
-    radius: 4pt,
-    inset: (x: 8pt, y: 6pt),
-    fill: rgb("#ffffff"),
-  )[
-    // Helper badge
-    #let badge(txt, bg, fg) = box(
-      fill: bg,
-      radius: 2pt,
-      inset: (x: 3.5pt, y: 1.2pt),
-      baseline: 0%,
-      text(size: 6.5pt, weight: "bold", fill: fg)[#txt]
-    )
+#figure(
+  diagram-image("ingest", width: 95%),
+  caption: diagrams-data.ingest.title,
+) <fig-diag-ingest>
 
-    // Connector
-    #let connector(label) = [
-      #align(center)[
-        #box(
-          fill: rgb("#f8fafc"),
-          stroke: 0.35pt + rgb("#cbd5e1"),
-          radius: 6pt,
-          inset: (x: 6pt, y: 1pt),
-        )[
-          #text(size: 6.5pt, weight: "medium", fill: rgb("#475569"))[#sym.arrow.b #label]
-        ]
-      ]
-    ]
+#figure(
+  diagram-image("etl", width: 95%),
+  caption: diagrams-data.etl.title,
+) <fig-diag-etl>
 
-    // Header
-    #align(left)[
-      #grid(
-        columns: (1fr, auto),
-        align: (left + horizon, right + horizon),
-        [
-          #text(weight: "bold", size: 9pt, fill: rgb("#0f172a"))[Arquitectura Modular de Datos: CENAGRO 2011]
-          #text(size: 7pt, fill: rgb("#64748b"))[ --- Pipeline reproducible de procesamiento, modelado y divulgación]
-        ],
-        [
-          #badge("MODERN DATA STACK", rgb("#e0e7ff"), rgb("#3730a3"))
-        ]
-      )
-    ]
+#figure(
+  diagram-image("warehouse", width: 95%),
+  caption: diagrams-data.warehouse.title,
+) <fig-diag-warehouse>
 
-    #v(0.15em)
-    #line(length: 100%, stroke: 0.35pt + rgb("#e2e8f0"))
-    #v(0.15em)
-
-    // Etapa 1: Ingesta
-    #block(
-      width: 100%,
-      stroke: (left: 2.5pt + rgb("#3b82f6"), rest: 0.35pt + rgb("#e2e8f0")),
-      radius: (right: 3pt),
-      fill: rgb("#f8fafc"),
-      inset: (x: 6pt, y: 3.5pt),
-      align(left)[
-        #grid(
-          columns: (1fr, auto),
-          align: (left + horizon, right + horizon),
-          [
-            #text(weight: "bold", size: 7.8pt, fill: rgb("#1e293b"))[1. Ingesta de Microdatos Censales Crudos]
-            #text(size: 7pt, fill: rgb("#64748b"))[ --- Fuentes primarias INIDE / MAGFOR]
-          ],
-          [
-            #badge("SPSS .sav", rgb("#dbeafe"), rgb("#1e40af"))
-            #h(1.5pt)
-            #badge("~121.5 MB", rgb("#f1f5f9"), rgb("#475569"))
-          ]
-        )
-        #text(size: 6.8pt, fill: rgb("#475569"))[
-          Archivos relacionales con 262,546 registros de explotaciones agropecuarias y 394,068 registros de parcelas.
-        ]
-      ]
-    )
-
-    #connector("Lectura binaria, saneamiento de tipos y normalización de nulos")
-
-    // Etapa 2: Transformación ETL en Rust
-    #block(
-      width: 100%,
-      stroke: (left: 2.5pt + rgb("#ea580c"), rest: 0.35pt + rgb("#e2e8f0")),
-      radius: (right: 3pt),
-      fill: rgb("#fff7ed"),
-      inset: (x: 6pt, y: 3.5pt),
-      align(left)[
-        #grid(
-          columns: (1fr, auto),
-          align: (left + horizon, right + horizon),
-          [
-            #text(weight: "bold", size: 7.8pt, fill: rgb("#9a3412"))[2. Pipeline ETL Vectorizado en Rust]
-            #text(size: 7pt, fill: rgb("#7c2d12"))[ --- Apache DataFusion & Apache Arrow]
-          ],
-          [
-            #badge("RUST", rgb("#ffedd5"), rgb("#c2410c"))
-            #h(1.5pt)
-            #badge("PARQUET", rgb("#fef3c7"), rgb("#b45309"))
-            #h(1.5pt)
-            #badge("~10 MB (-90%)", rgb("#dcfce7"), rgb("#15803d"))
-          ]
-        )
-        #text(size: 6.8pt, fill: rgb("#78350f"))[
-          Downcasting tipológico (u8/i32), dictionary encoding categórico, filtrado y compresión columnar Snappy.
-        ]
-      ]
-    )
-
-    #connector("Carga columnar en memoria y consultas analíticas OLAP")
-
-    // Etapa 3: Bodega de Datos DuckDB
-    #block(
-      width: 100%,
-      stroke: (left: 2.5pt + rgb("#d97706"), rest: 0.35pt + rgb("#e2e8f0")),
-      radius: (right: 3pt),
-      fill: rgb("#fffbeb"),
-      inset: (x: 6pt, y: 3.5pt),
-      align(left)[
-        #grid(
-          columns: (1fr, auto),
-          align: (left + horizon, right + horizon),
-          [
-            #text(weight: "bold", size: 7.8pt, fill: rgb("#78350f"))[3. Bodega de Datos Analítica OLAP]
-            #text(size: 7pt, fill: rgb("#92400e"))[ --- DuckDB In-Process Engine]
-          ],
-          [
-            #badge("DUCKDB", rgb("#fef3c7"), rgb("#92400e"))
-            #h(1.5pt)
-            #badge("STAR SCHEMA", rgb("#e0e7ff"), rgb("#3730a3"))
-            #h(1.5pt)
-            #badge("SQL OLAP", rgb("#f1f5f9"), rgb("#334155"))
-          ]
-        )
-        #text(size: 6.8pt, fill: rgb("#713f12"))[
-          Modelado en estrella con tablas de hechos (`farm_labor`, `farm_credit_access`, `farm_land_use`) y agregaciones `UNPIVOT`.
-        ]
-      ]
-    )
-
-    #connector("Distribución y consumo analítico multipropósito")
-
-    // Etapa 4: Divulgación (3 Columnas en paralelo)
-    #grid(
-      columns: (1fr, 1fr, 1fr),
-      gutter: 4pt,
-      [
-        #block(
-          width: 100%,
-          stroke: 0.35pt + rgb("#bbf7d0"),
-          radius: 3pt,
-          fill: rgb("#f0fdf4"),
-          inset: (x: 4.5pt, y: 4pt),
-          align(left)[
-            #badge("WEB INTERACTIVA", rgb("#dcfce7"), rgb("#166534")) \
-            #v(1pt)
-            #text(weight: "bold", size: 7.2pt, fill: rgb("#14532d"))[Evidence.dev] \
-            #text(size: 6.5pt, fill: rgb("#166534"))[
-              Portal en Netlify con dashboards y DuckDB WebAssembly.
-            ]
-          ]
-        )
-      ],
-      [
-        #block(
-          width: 100%,
-          stroke: 0.35pt + rgb("#fed7aa"),
-          radius: 3pt,
-          fill: rgb("#fffaf5"),
-          inset: (x: 4.5pt, y: 4pt),
-          align(left)[
-            #badge("PUBLICACIÓN", rgb("#ffedd5"), rgb("#9a3412")) \
-            #v(1pt)
-            #text(weight: "bold", size: 7.2pt, fill: rgb("#7c2d12"))[Typst + CeTZ] \
-            #text(size: 6.5pt, fill: rgb("#9a3412"))[
-              Monografía reproducible con tipografía de precisión.
-            ]
-          ]
-        )
-      ],
-      [
-        #block(
-          width: 100%,
-          stroke: 0.35pt + rgb("#e9d5ff"),
-          radius: 3pt,
-          fill: rgb("#faf5ff"),
-          inset: (x: 4.5pt, y: 4pt),
-          align(left)[
-            #badge("ACCESO ABIERTO", rgb("#f3e8ff"), rgb("#6b21a8")) \
-            #v(1pt)
-            #text(weight: "bold", size: 7.2pt, fill: rgb("#581c87"))[Zenodo (CERN)] \
-            #text(size: 6.5pt, fill: rgb("#6b21a8"))[
-              Dataset Parquet con DOI permanente y licencia CC-BY 4.0.
-            ]
-          ]
-        )
-      ]
-    )
-  ]
-]
+#figure(
+  table(
+    columns: (auto, auto, 1fr, auto),
+    inset: 6pt,
+    align: (left, left, left, right),
+    stroke: (x: none, y: 0.5pt + luma(200)),
+    fill: (col, row) => if row == 0 { rgb("#f1f5f9") } else { none },
+    [*Capa*], [*Tecnología*], [*Transformación / Rol*], [*Artefacto / Tamaño*],
+    [Bronze], [Rust (`ambers`)], [Decodificación binaria `.sav` sin pérdida + extracción de diccionarios JSON], [`*.parquet` (`16.0 MB`)],
+    [Silver], [Rust + DataFusion], [Tipificación (`UInt8`/`UInt16`/`Float32`), cruce finca-parcela y compresión `zstd`], [`farms.parquet` (`7.0 MB`)],
+    [Gold], [DuckDB (`warehouse/`)], [Tabla `farms`, 5 dimensiones y vistas analíticas (`UNPIVOT` + CSV)], [`warehouse.duckdb`],
+    [Publicación], [Typst + Zenodo], [Compilación reproducible de figuras (`300 dpi` PNG), manuscrito y dataset DOI], [`docs/*.pdf`],
+  ),
+  caption: [Resumen de Capas del Modern Data Stack Implementado],
+) <tbl-arch-layers>
 
 == Anexo C: Evidencias y Recursos de Acceso Abierto
 
