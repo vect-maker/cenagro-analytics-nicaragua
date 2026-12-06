@@ -20,7 +20,7 @@ Este directorio contiene transcripciones en formato Markdown de documentos ofici
 ## 📚 Inventario de Documentos Oficiales y Atribución
 
 ### 1. IV Censo Nacional Agropecuario (IV CENAGRO): Aspectos Metodológicos
-* **Archivo:** `aspectos-metodologicos-cenagro.md` (transcripción del PDF oficial `AspectosmetodologicosCenagro.pdf`)
+* **Archivo:** [`cited/aspectos-metodologicos-cenagro.md`](cited/aspectos-metodologicos-cenagro.md) (transcripción del PDF oficial `AspectosmetodologicosCenagro.pdf`)
 * **Entidades Emisoras:** Instituto Nacional de Información de Desarrollo (INIDE) y Ministerio Agropecuario y Forestal (MAGFOR).
 * **Año de Publicación:** 2013.
 * **Lugar:** Managua, Nicaragua.
@@ -28,7 +28,7 @@ Este directorio contiene transcripciones en formato Markdown de documentos ofici
 * **Portal institucional:** [https://www.inide.gob.ni](https://www.inide.gob.ni)
 
 ### 2. Plan Nacional de Lucha contra la Pobreza para el Desarrollo Humano 2022-2026
-* **Archivo:** `plan-lucha-contra-la-pobreza-2022-2026.md` (transcripción del PDF oficial `Plan-de-Lucha-Contra-la-Pobreza-y-para-el-Desarrollo-Humano-2022_2026.pdf`)
+* **Archivo:** [`cited/plan-lucha-contra-la-pobreza-2022-2026.md`](cited/plan-lucha-contra-la-pobreza-2022-2026.md) (transcripción del PDF oficial `Plan-de-Lucha-Contra-la-Pobreza-y-para-el-Desarrollo-Humano-2022_2026.pdf`)
 * **Entidad Emisora:** Gobierno de Reconciliación y Unidad Nacional (GRUN).
 * **Año de Publicación:** 2021.
 * **Lugar:** Managua, Nicaragua.
@@ -41,10 +41,10 @@ Este directorio contiene transcripciones en formato Markdown de documentos ofici
 
 Además de los documentos oficiales, esta carpeta incluye transcripciones y guías de apoyo académico (cuyos derechos pertenecen íntegramente a sus respectivos autores e instituciones):
 
-* `fundamentos-publicacion-cientifica.md` — Documento de lectura sobre fundamentos de la publicación científica e identificación del potencial publicable (UNAN-Managua).
-* `guia-normas-apa-7a-edicion.md` — Guía de Normas APA 7.ª edición en español (basada en [normas-apa.org](https://normas-apa.org/)).
-* `tutorial-completo-zotero.md` — Transcripción del tutorial de Zotero ([YouTube](https://youtu.be/nTk_9DgiUuQ?si=P7M5g9jRdYvX4GyE)).
-* `tutorial-completo-mendeley.md` — Transcripción del tutorial de Mendeley ([YouTube](https://youtu.be/PDhhmKkwxrY?si=VO-x9hNb7XtMxaGV)).
+* [`guides/fundamentos-publicacion-cientifica.md`](guides/fundamentos-publicacion-cientifica.md) — Documento de lectura sobre fundamentos de la publicación científica e identificación del potencial publicable (UNAN-Managua).
+* [`guides/guia-normas-apa-7a-edicion.md`](guides/guia-normas-apa-7a-edicion.md) — Guía de Normas APA 7.ª edición en español (basada en [normas-apa.org](https://normas-apa.org/)).
+* [`guides/tutorial-completo-zotero.md`](guides/tutorial-completo-zotero.md) — Transcripción del tutorial de Zotero ([YouTube](https://youtu.be/nTk_9DgiUuQ?si=P7M5g9jRdYvX4GyE)).
+* [`guides/tutorial-completo-mendeley.md`](guides/tutorial-completo-mendeley.md) — Transcripción del tutorial de Mendeley ([YouTube](https://youtu.be/PDhhmKkwxrY?si=VO-x9hNb7XtMxaGV)).
 
 ---
 
