@@ -1,4 +1,5 @@
-# Analytics (DuckDB warehouse + Evidence.dev BI) recipes
+# [ARCHIVED / LEGACY] Evidence.dev BI frontend recipes
+# Note: Active DuckDB warehouse recipes now live in `just warehouse`.
 
 # List available analytics recipes
 default:
@@ -29,15 +30,10 @@ add-meta:
         -w /app \
         evidence-dev-image npm run sources -- --changed
 
-# Build the DuckDB analytical warehouse from data/farms.parquet and mappings/
-[no-cd]
-build-warehouse:
-    duckdb analytics/sources/warehouse/warehouse.duckdb -init sql/build-warehouse.sql -c ".exit"
-
-# Rebuild the DuckDB warehouse and sync Evidence.dev metadata
+# Rebuild the DuckDB warehouse (in warehouse/) and sync Evidence.dev metadata
 [no-cd]
 refresh:
-    just analytics build-warehouse
+    just warehouse build
     just analytics add-meta
 
 # Start the Evidence.dev BI dev server on http://localhost:3000

@@ -1,0 +1,21 @@
+# DuckDB analytical warehouse recipes
+
+# List available warehouse recipes
+default:
+    @just --justfile {{source_file()}} --list
+
+# Build the DuckDB analytical warehouse from data/farms.parquet and mappings/
+[no-cd]
+build:
+    duckdb -dark-mode warehouse/warehouse.duckdb -init warehouse/sql/build-warehouse.sql -c ".exit"
+
+# Export aggregated figure CSVs from DuckDB into paper/data/
+[no-cd]
+export-paper:
+    mkdir -p paper/data
+    duckdb -dark-mode warehouse/warehouse.duckdb -init warehouse/sql/export-paper-data.sql -c ".exit"
+
+# Open an interactive DuckDB SQL shell against the warehouse
+[no-cd]
+shell:
+    duckdb -dark-mode warehouse/warehouse.duckdb

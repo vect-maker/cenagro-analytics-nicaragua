@@ -1,6 +1,8 @@
 data/*
 
 # ignore db files
+warehouse/*.duckdb
+warehouse/*.wal
 analytics/sources/warehouse/*.duckdb
 analytics/sources/warehouse/*.wal
 

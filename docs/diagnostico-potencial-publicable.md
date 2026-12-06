@@ -4,7 +4,7 @@
 ## CURSO DE REDACCIÓN Y PUBLICACIÓN DE ARTÍCULO CIENTÍFICO
 **Unidad I. Fundamentos de la publicación científica**  
 **Actividad 2.1 Diagnóstico de potencial publicable del artículo científico**  
-*Diagnóstico completado a partir del proyecto integrador CENAGRO 2011 (`paper/main.typ`, `etl/`, `sql/`, `analytics/`) y las guías en `docs/references/guides/`*
+*Diagnóstico completado a partir del proyecto integrador CENAGRO 2011 (`paper/`, `etl/`, `warehouse/`, `analytics/` [archivado]) y las guías en `docs/references/guides/`*
 
 ---
 

@@ -65,8 +65,7 @@ render-diagrams:
 # Export aggregated figure CSVs from DuckDB into paper/data/
 [no-cd]
 export-data:
-    mkdir -p paper/data
-    duckdb -dark-mode analytics/sources/warehouse/warehouse.duckdb -init sql/export-paper-data.sql -c ".exit"
+    just warehouse export-paper
 
 # Render monograph preview PNGs
 [no-cd]

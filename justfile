@@ -1,4 +1,5 @@
 mod etl
+mod warehouse
 mod analytics
 mod paper
 mod references

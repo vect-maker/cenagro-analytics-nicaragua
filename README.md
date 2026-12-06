@@ -31,11 +31,11 @@ Los microdatos transformados, normalizados y anonimizados utilizados en esta inv
 | Directorio | Propósito |
 | :--- | :--- |
 | `etl/` | CLI unificado en **Rust** (`cenagro-cli`) para descarga, ingesta `.sav` (`ambers`) y transformación (**DataFusion**). |
-| `analytics/` | Portal de visualización en **Evidence.dev**, incluyendo el marco teórico y análisis descriptivos. |
-| `paper/` | Manuscrito académico, resumen JUDC y diapositivas en **Typst**. |
-| `infra/` | Definiciones de contenedores (**Containerfiles**) para Rust, Typst y el servidor de BI. |
+| `warehouse/` | Almacén analítico en **DuckDB** (`warehouse.duckdb`) y scripts SQL (`sql/`) para dimensiones, vistas y exportación de datos. |
+| `analytics/` | *(Archivado / Legacy)* Portal de visualización previo en **Evidence.dev**. |
+| `paper/` | Monografía, artículo científico, resumen JUDC y diapositivas en **Typst**. |
+| `infra/` | Definiciones de contenedores (**Containerfiles**) para Rust, Typst y el portal legado de BI. |
 | `mappings/` | Diccionarios maestros en CSV para la tipificación de variables geográficas y categóricas. |
-| `sql/` | Scripts DDL/DML para la construcción del warehouse y carga de tablas en **DuckDB**. |
 
 ---
 
@@ -69,12 +69,13 @@ flowchart TD
     C2 --> F2[("data/*.parquet\n(Raw Staging)")]
     F2 --> C3["⚡ just etl transform"]
     C3 --> F3[("data/farms.parquet\n(Wide Table OLAP)")]
-    F3 --> C4["⚡ just analytics build-warehouse"]
+    F3 --> C4["⚡ just warehouse build"]
     M1[("mappings/*.csv\n(Dimensiones)")] --> C4
-    C4 --> F4[("warehouse.duckdb")]
-    F4 --> C5["⚡ just analytics add-meta"]
-    C5 --> C6["⚡ just analytics run"]
-    C6 --> APP["🌐 localhost:3000\n(Portal Evidence)"]
+    C4 --> F4[("warehouse/warehouse.duckdb")]
+    F4 --> C5["⚡ just warehouse export-paper"]
+    C5 --> F5[("paper/data/*.csv")]
+    F5 --> C6["⚡ just paper compile"]
+    C6 --> PDF["📄 docs/*.pdf\n(Typst)"]
 ```
 
 | Paso | Comando | Entrada (Input) | Salida (Output) |
@@ -82,9 +83,9 @@ flowchart TD
 | **1** | `just etl download` | Servidor INIDE (URL) | `data/*.sav` |
 | **2** | `just etl ingest` | `data/*.sav` | `data/*.parquet` + `*-metadata.json` |
 | **3** | `just etl transform` | `data/*.parquet` (explotaciones + parcelas) | `data/farms.parquet` |
-| **4** | `just analytics build-warehouse` | `data/farms.parquet` + `mappings/*.csv` | `analytics/sources/warehouse/*.duckdb` |
-| **5** | `just analytics add-meta` | `warehouse.duckdb` | Metadatos sincronizados |
-| **6** | `just analytics run` | Almacén y metadatos | Servidor BI en `localhost:3000` |
+| **4** | `just warehouse build` | `data/farms.parquet` + `mappings/*.csv` | `warehouse/warehouse.duckdb` |
+| **5** | `just warehouse export-paper` | `warehouse/warehouse.duckdb` | `paper/data/*.csv` |
+| **6** | `just paper compile` | `paper/` + `paper/data/*.csv` | `docs/*.pdf` |
 
 ---
 
@@ -108,7 +109,7 @@ just paper build-container        # Imagen de compilación Typst
 
 ### Fase 2: Flujo de Datos y Ejecución (Data Pipeline Flow)
 
-Una vez completada la fase de configuración, el flujo secuencial de datos se ejecuta mediante los módulos `etl`, `analytics` y `paper`:
+Una vez completada la fase de configuración, el flujo secuencial de datos se ejecuta mediante los módulos `etl`, `warehouse` y `paper`:
 
 #### 1. Descarga e Ingesta de Fuentes (`cenagro-cli` en Rust)
 Descarga los microdatos oficiales desde los servidores del INIDE y convierte los archivos `.sav` a Parquet usando `ambers`:
@@ -131,21 +132,18 @@ just etl transform
 #### 3. Carga del Data Warehouse (DuckDB)
 Inicializa la base de datos analítica local, crea la tabla de hechos a partir del Parquet procesado y acopla los diccionarios dimensionales maestros:
 ```bash
-# Crea warehouse.duckdb, carga dimensiones (mappings/) y define los Data Marts (vistas)
-just analytics build-warehouse
+# Crea warehouse/warehouse.duckdb, carga dimensiones (mappings/) y define los Data Marts (vistas)
+just warehouse build
 
-# Sincroniza el catálogo de datos y metadatos con el portal de Evidence
-just analytics add-meta
+# Exporta los CSV agregados para los gráficos de Typst en paper/data/
+just warehouse export-paper
 ```
 
-#### 4. Visualización y Análisis (Evidence.dev)
-Asegúrese de haber ejecutado previamente `just analytics setup` para contar con las dependencias instaladas en `analytics/node_modules`. Luego, levante el portal interactivo de Business Intelligence para consultar las métricas e informes:
+#### 4. Visualización y Análisis (Evidence.dev — *Archivado / Legacy*)
+> El portal interactivo en `analytics/` se conserva como referencia histórica (ver [analytics/README.md](analytics/README.md)). Si desea ejecutarlo localmente tras `just analytics setup`:
 ```bash
-# Inicia el servidor de desarrollo local en http://localhost:3000 con recarga en vivo
+just analytics add-meta
 just analytics run
-
-# (Opcional) Compila el sitio estático para su despliegue público
-just analytics build
 ```
 
 ---
