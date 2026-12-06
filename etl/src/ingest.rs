@@ -28,27 +28,28 @@ struct SpssMetadataJson {
     column_names_to_labels: BTreeMap<String, String>,
 }
 
-/// Convert all CENAGRO 2011 .sav files in `data_dir` into Parquet and JSON metadata.
-pub fn ingest_all(data_dir: &str) -> Result<()> {
-    let dir = Path::new(data_dir);
-    fs::create_dir_all(dir)
-        .with_context(|| format!("Failed to create directory '{data_dir}'"))?;
+/// Convert all CENAGRO 2011 .sav files in `in_dir` into Bronze Parquet and JSON metadata in `out_dir`.
+pub fn ingest_all(in_dir: &str, out_dir: &str) -> Result<()> {
+    let in_path = Path::new(in_dir);
+    let out_path = Path::new(out_dir);
+    fs::create_dir_all(out_path)
+        .with_context(|| format!("Failed to create directory '{out_dir}'"))?;
 
     let mut converted_any = false;
     for (sav_filename, stem) in TARGET_FILES {
-        let sav_path = dir.join(sav_filename);
+        let sav_path = in_path.join(sav_filename);
         if !sav_path.exists() {
             println!("Skipping {}: file does not exist.", sav_path.display());
             continue;
         }
-        convert_to_parquet(&sav_path, stem, dir)?;
+        convert_to_parquet(&sav_path, stem, out_path)?;
         converted_any = true;
     }
 
     if !converted_any {
         bail!(
-            "No source .sav files found in '{}' to convert. Run 'just download-data' first.",
-            dir.display()
+            "No source .sav files found in '{}' to convert. Run 'just etl download' first.",
+            in_path.display()
         );
     }
 

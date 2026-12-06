@@ -21,32 +21,35 @@ build target="transformer-debug":
 build-prod:
     podman build --target transformer-prod -f infra/transformer.Containerfile -t localhost/transformer-integrador-3:prod ./etl
 
-# Download raw CENAGRO 2011 .sav source files from INIDE
+# Download raw CENAGRO 2011 .sav source files from INIDE into data/raw/
 [no-cd]
 download *args="":
+    mkdir -p data/raw
     podman run --rm \
         --userns=keep-id \
         --security-opt label=disable \
         -v $(pwd)/data:/app/data:Z \
         localhost/transformer-integrador-3:dev download {{args}}
 
-# Convert .sav files into Parquet and JSON metadata using ambers
+# Convert .sav files (data/raw/) into Bronze Parquet and JSON metadata (data/bronze/)
 [no-cd]
 ingest *args="":
+    mkdir -p data/bronze
     podman run --rm \
         --userns=keep-id \
         --security-opt label=disable \
         -v $(pwd)/data:/app/data:Z \
         localhost/transformer-integrador-3:dev ingest {{args}}
 
-# Run the DataFusion transformation pipeline to produce data/farms.parquet
+# Run the DataFusion transformation pipeline (data/bronze/ -> data/silver/farms.parquet)
 [no-cd]
 transform:
+    mkdir -p data/silver
     podman run -it --rm \
         --userns=keep-id \
         --security-opt label=disable \
         -v $(pwd)/data:/app/data:Z \
-        -e FARMS_PATH=data/cenagro-2011-explotaciones-agropecuarias.parquet \
-        -e PARCELS_PATH=data/cenagro-2011-parcelas-aprovechamiento-tierra.parquet \
-        -e OUT_DIR=data \
+        -e FARMS_PATH=data/bronze/cenagro-2011-explotaciones-agropecuarias.parquet \
+        -e PARCELS_PATH=data/bronze/cenagro-2011-parcelas-aprovechamiento-tierra.parquet \
+        -e OUT_DIR=data/silver \
         localhost/transformer-integrador-3:dev transform

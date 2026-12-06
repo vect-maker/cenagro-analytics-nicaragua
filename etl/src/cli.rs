@@ -21,7 +21,7 @@ pub enum Commands {
 #[derive(Args, Clone, Debug)]
 pub struct DownloadArgs {
     /// Output directory for downloaded .sav files
-    #[arg(long, env = "OUT_DIR", default_value = "data")]
+    #[arg(long, env = "OUT_DIR", default_value = "data/raw")]
     pub out_dir: String,
 
     /// Re-download files even if they already exist
@@ -31,22 +31,34 @@ pub struct DownloadArgs {
 
 #[derive(Args, Clone, Debug)]
 pub struct IngestArgs {
-    /// Directory containing .sav files and receiving .parquet + metadata outputs
-    #[arg(long, env = "OUT_DIR", default_value = "data")]
-    pub data_dir: String,
+    /// Directory containing raw .sav source files
+    #[arg(long, env = "IN_DIR", default_value = "data/raw")]
+    pub in_dir: String,
+
+    /// Output directory for Bronze Parquet and JSON metadata files
+    #[arg(long, env = "OUT_DIR", default_value = "data/bronze")]
+    pub out_dir: String,
 }
 
 #[derive(Args, Clone, Debug)]
 pub struct TransformArgs {
-    /// Path to the farms Parquet dataset
-    #[arg(long, env = "FARMS_PATH")]
+    /// Path to the Bronze farms Parquet dataset
+    #[arg(
+        long,
+        env = "FARMS_PATH",
+        default_value = "data/bronze/cenagro-2011-explotaciones-agropecuarias.parquet"
+    )]
     pub farms_path: String,
 
-    /// Path to the parcels land-use Parquet dataset
-    #[arg(long, env = "PARCELS_PATH")]
+    /// Path to the Bronze parcels land-use Parquet dataset
+    #[arg(
+        long,
+        env = "PARCELS_PATH",
+        default_value = "data/bronze/cenagro-2011-parcelas-aprovechamiento-tierra.parquet"
+    )]
     pub parcels_path: String,
 
-    /// Output directory for transformed Parquet datasets
-    #[arg(long, env = "OUT_DIR", default_value = "data")]
+    /// Output directory for Silver transformed Parquet datasets
+    #[arg(long, env = "OUT_DIR", default_value = "data/silver")]
     pub out_dir: String,
 }

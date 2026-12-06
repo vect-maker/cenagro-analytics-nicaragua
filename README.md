@@ -64,14 +64,14 @@ El proyecto utiliza `just` para orquestar todas las fases del ciclo de vida del 
 
 ```mermaid
 flowchart TD
-    C1["⚡ just etl download"] --> F1[("data/*.sav")]
+    C1["⚡ just etl download"] --> F1[("data/raw/*.sav\n(Landing)")]
     F1 --> C2["⚡ just etl ingest"]
-    C2 --> F2[("data/*.parquet\n(Raw Staging)")]
+    C2 --> F2[("data/bronze/*.parquet\n(Bronze)")]
     F2 --> C3["⚡ just etl transform"]
-    C3 --> F3[("data/farms.parquet\n(Wide Table OLAP)")]
+    C3 --> F3[("data/silver/farms.parquet\n(Silver)")]
     F3 --> C4["⚡ just warehouse build"]
     M1[("mappings/*.csv\n(Dimensiones)")] --> C4
-    C4 --> F4[("warehouse/warehouse.duckdb")]
+    C4 --> F4[("warehouse/warehouse.duckdb\n(Gold)")]
     F4 --> C5["⚡ just warehouse export-paper"]
     C5 --> F5[("paper/data/*.csv")]
     F5 --> C6["⚡ just paper compile"]
@@ -80,10 +80,10 @@ flowchart TD
 
 | Paso | Comando | Entrada (Input) | Salida (Output) |
 | :---: | :--- | :--- | :--- |
-| **1** | `just etl download` | Servidor INIDE (URL) | `data/*.sav` |
-| **2** | `just etl ingest` | `data/*.sav` | `data/*.parquet` + `*-metadata.json` |
-| **3** | `just etl transform` | `data/*.parquet` (explotaciones + parcelas) | `data/farms.parquet` |
-| **4** | `just warehouse build` | `data/farms.parquet` + `mappings/*.csv` | `warehouse/warehouse.duckdb` |
+| **1** | `just etl download` | Servidor INIDE (URL) | `data/raw/*.sav` |
+| **2** | `just etl ingest` | `data/raw/*.sav` | `data/bronze/*.parquet` + `*-metadata.json` |
+| **3** | `just etl transform` | `data/bronze/*.parquet` (explotaciones + parcelas) | `data/silver/farms.parquet` |
+| **4** | `just warehouse build` | `data/silver/farms.parquet` + `mappings/*.csv` | `warehouse/warehouse.duckdb` |
 | **5** | `just warehouse export-paper` | `warehouse/warehouse.duckdb` | `paper/data/*.csv` |
 | **6** | `just paper compile` | `paper/` + `paper/data/*.csv` | `docs/*.pdf` |
 
@@ -127,7 +127,7 @@ Ejecuta el motor analítico compilado para aplicar limpieza de tipos, agrupacion
 # Procesa y combina fincas con parcelas pre-agregadas, calculando ratios e indicadores
 just etl transform
 ```
-> **Salida:** Genera `data/farms.parquet`, una tabla de hechos denormalizada y optimizada para consultas analíticas.
+> **Salida:** Genera `data/silver/farms.parquet` (capa Silver), una tabla de hechos denormalizada y optimizada para consultas analíticas.
 
 #### 3. Carga del Data Warehouse (DuckDB)
 Inicializa la base de datos analítica local, crea la tabla de hechos a partir del Parquet procesado y acopla los diccionarios dimensionales maestros:

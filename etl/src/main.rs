@@ -15,6 +15,8 @@ async fn run_transform(args: TransformArgs) -> Result<()> {
     println!("Starting processing of data");
     let timer = Instant::now();
 
+    std::fs::create_dir_all(&args.out_dir)?;
+
     let ctx = SessionContext::new();
 
     let farms =
@@ -37,7 +39,7 @@ async fn main() -> Result<()> {
 
     match cli.command {
         Commands::Download(args) => download::download_all(&args.out_dir, args.force).await,
-        Commands::Ingest(args) => ingest::ingest_all(&args.data_dir),
+        Commands::Ingest(args) => ingest::ingest_all(&args.in_dir, &args.out_dir),
         Commands::Transform(args) => run_transform(args).await,
     }
 }

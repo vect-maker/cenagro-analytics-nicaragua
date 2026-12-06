@@ -1,6 +1,6 @@
 BEGIN;
 -- 1. Base Fact (Physicalized into DuckDB)
-CREATE OR REPLACE TABLE farms AS SELECT * FROM read_parquet('data/farms.parquet');
+CREATE OR REPLACE TABLE farms AS SELECT * FROM read_parquet('data/silver/farms.parquet');
 
 -- 2. Dimensions (Physicalized into DuckDB)
 CREATE OR REPLACE TABLE dim_producer_gender AS SELECT * FROM read_csv_auto('mappings/gender.csv');
