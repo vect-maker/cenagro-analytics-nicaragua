@@ -348,7 +348,7 @@ El desarrollo de la investigación y del producto integrador se estructuró en c
 
 == Materiales, Recursos y Herramientas Computacionales
 
-El flujo de trabajo analítico se desplegó sobre una estación de trabajo con procesador Intel Core i7-1165G7 y 16 GB de RAM, utilizando el sistema operativo inmutable Fedora Silverblue (Aurora OS). Se utilizó una arquitectura de _Modern Data Stack_ orientada a la eficiencia y seguridad mediante contenedores raíz-cero (_rootless_) en Podman:
+El flujo de trabajo analítico se desplegó y midió sobre una estación de trabajo con procesador Intel Core i5-9400F @ 2.90 GHz (6 núcleos), 16 GB de memoria RAM (15 GiB útiles y 8 GiB en `zram`), almacenamiento SSD SATA (Kingston SA400) y sistema operativo inmutable Aurora 45 (kernel Linux 7.3.4). Se utilizó una arquitectura de _Modern Data Stack_ orientada a la eficiencia y seguridad mediante contenedores raíz-cero (_rootless_) en Podman:
 - *Lenguaje Rust y Apache DataFusion:* Motor de ejecución vectorizada para las transformaciones analíticas en memoria.
 - *DuckDB:* Sistema de gestión de bases de datos analítico OLAP embebido en memoria.
 - *Typst y CeTZ:* Entorno moderno de maquetación tipográfica científica y motor de renderizado vectorial de gráficos.
@@ -371,7 +371,7 @@ Debido a que las distribuciones agrarias presentan una extrema asimetría positi
 
 == Arquitectura Tecnológica del Modern Data Stack
 
-El producto integrador desarrollado consiste en una infraestructura analítica desacoplada y reproducible que procesa, modela y divulga los microdatos del CENAGRO 2011. La arquitectura se diseñó bajo el paradigma de _Modern Data Stack_ (MDS) organizado mediante una arquitectura Medallón explícita en el almacenamiento: la capa de origen (`data/raw/`) preserva los ficheros binarios `.sav` descargados del INIDE; la capa Bronze (`data/bronze/`) almacena la conversión columnar sin pérdida a Parquet junto con los diccionarios de metadatos JSON; la capa Silver (`data/silver/`) consolida la tabla ancha tipada y unificada `farms.parquet`; y la capa Gold (`warehouse/`) aloja el almacén dimensional en DuckDB y las agregaciones exportadas hacia la publicación científica. Esta separación permitió procesar 262,546 explotaciones y 394,068 parcelas censales en hardware estándar de consumo (ejecutando la ingesta binaria en ~41 s y la transformación vectorizada en ~7.7 s, con consultas analíticas sub-segundo en DuckDB) sin depender de clústeres distribuidos costosos.
+El producto integrador desarrollado consiste en una infraestructura analítica desacoplada y reproducible que procesa, modela y divulga los microdatos del CENAGRO 2011. La arquitectura se diseñó bajo el paradigma de _Modern Data Stack_ (MDS) organizado mediante una arquitectura Medallón explícita en el almacenamiento: la capa de origen (`data/raw/`) preserva los ficheros binarios `.sav` descargados del INIDE; la capa Bronze (`data/bronze/`) almacena la conversión columnar sin pérdida a Parquet junto con los diccionarios de metadatos JSON; la capa Silver (`data/silver/`) consolida la tabla ancha tipada y unificada `farms.parquet`; y la capa Gold (`warehouse/`) aloja el almacén dimensional en DuckDB y las agregaciones exportadas hacia la publicación científica. Esta separación permitió procesar 262,546 explotaciones y 394,068 parcelas censales en hardware estándar de consumo: mientras la compilación de desarrollo (`debug`, imagen de `1.2 GB`) completó la ingesta en `37.48 s` y la transformación vectorizada en `7.08 s` (`7.25 s` totales de contenedor), la compilación de producción (`release`, imagen _distroless_ de `226 MB`) redujo la ingesta binaria a `3.20 s` y la transformación a `600.04 ms` (`0.77 s` de contenedor, una aceleración cercana a `11.7x` en ingesta y `11.8x` en transformación), manteniendo consultas analíticas sub-segundo en DuckDB sin depender de clústeres distribuidos.
 
 Desde el punto de vista metodológico, la arquitectura ofrece una alternativa abierta, gratuita y reproducible frente al ecosistema tradicional de archivos `.sav` (SPSS). Si bien el formato `.sav` cumplió históricamente un rol valioso en la distribución de encuestas estadísticas, su flujo habitual depende de software propietario de pago y esquemas orientados a filas. En contraste, la combinación de estándares abiertos columnares (Apache Arrow y Parquet) con motores embebidos (Rust, Apache DataFusion y DuckDB) permite que cualquier investigador audite y replique el procesamiento sin costos de licencia. Asimismo, aunque existen motores distribuidos multi-nodo como Apache Spark (e incluso extensiones distribuidas sobre DataFusion como Ballista) para volúmenes masivos a escala de clúster, este proyecto opta deliberadamente por aprovechar al máximo las capacidades paralelas y vectorizadas de un único nodo (una computadora portátil o de escritorio estándar), evitando la sobrecarga operativa de un clúster distribuido para conjuntos censales de cientos de miles de registros.
 
@@ -589,6 +589,23 @@ El siguiente esquema describe el flujo de ingeniería de datos y la arquitectura
   ),
   caption: [Resumen de Capas del Modern Data Stack Implementado],
 ) <tbl-arch-layers>
+
+#figure(
+  table(
+    columns: (1fr, auto, auto, auto),
+    inset: 6pt,
+    align: (left, right, right, right),
+    stroke: (x: none, y: 0.5pt + luma(200)),
+    fill: (col, row) => if row == 0 { rgb("#f1f5f9") } else { none },
+    [*Métrica (`Intel Core i5-9400F`, 16 GB RAM)*], [*Perfil Debug (`dev`)*], [*Perfil Producción (`prod`)*], [*Diferencia*],
+    [Tamaño de imagen OCI (Podman)], [`1.2 GB` (`debian:trixie-slim`)], [`226 MB` (_distroless_ `nonroot`)], [`-81.2%` en disco],
+    [Ingesta `.sav` a Bronze (`ingest`, 3 archivos)], [`37.48 s`], [`3.20 s`], [`11.7x` más rápido],
+    [Transformación DataFusion (`transform`, interno)], [`7.08 s`], [`600.04 ms`], [`11.8x` más rápido],
+    [Transformación (`transform`, total contenedor)], [`7.25 s`], [`0.77 s`], [`9.4x` más rápido],
+    [Memoria máxima residente (`MaxRSS`)], [`~55.7 MB`], [`~56.1 MB`], [Equivalente (`~56 MB`)],
+  ),
+  caption: [Comparación de Rendimiento y Huella entre Compilación Debug y Producción (`cenagro-cli`)],
+) <tbl-perf-debug-prod>
 
 == Anexo C: Evidencias y Recursos de Acceso Abierto
 

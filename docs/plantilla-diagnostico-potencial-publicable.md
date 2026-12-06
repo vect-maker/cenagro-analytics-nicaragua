@@ -34,14 +34,14 @@
 - [ ] En proceso de análisis
 
 **Explique brevemente:**  
-La investigación base y su infraestructura tecnológica están concluidas y verificadas de extremo a extremo: la ingesta nativa de los tres archivos binarios `.sav` del IV CENAGRO 2011 (`262,546` explotaciones agropecuarias y `394,068` parcelas) a Parquet, la transformación columnar vectorizada con Rust y Apache DataFusion (`7.72 s`), el almacén analítico en DuckDB (`warehouse/warehouse.duckdb`), la exportación determinista de datos a CSV (`paper/data/`), la compilación de la monografía en Typst (`docs/main.pdf`) y la publicación abierta del conjunto de datos procesado en Zenodo (`doi:10.5281/zenodo.20652059`).
+La investigación base y su infraestructura tecnológica están concluidas y verificadas de extremo a extremo: la ingesta nativa de los tres archivos binarios `.sav` del IV CENAGRO 2011 (`262,546` explotaciones agropecuarias y `394,068` parcelas) a capa Bronze Parquet (`3.20 s` en producción frente a `37.48 s` en perfil `debug`), la transformación columnar vectorizada con Rust y Apache DataFusion a capa Silver (`600.04 ms` en producción frente a `7.08 s` en perfil `debug`), el almacén analítico Gold en DuckDB (`warehouse/warehouse.duckdb`), la exportación determinista de datos a CSV (`paper/data/`), la compilación de la monografía en Typst (`docs/main.pdf`) y la publicación abierta del conjunto de datos procesado en Zenodo (`doi:10.5281/zenodo.20652059`).
 
 ---
 
 ### III. Valoración inicial del potencial publicable
 
 #### 3.1 ¿Qué resultados relevantes posee la investigación?
-Posee un pipeline reproducible en un solo nodo que elimina por completo las dependencias de Python y los entornos mixtos mediante un único binario CLI en Rust (`cenagro-cli` con subcomandos `download`, `ingest` y `transform`), empaquetado en un contenedor OCI ejecutable con Podman o cualquier motor Docker. Integrado con `ambers`, Apache DataFusion, DuckDB y Typst, procesa `262,546` fincas y `380` variables en `~7.7 s`, preserva la trazabilidad de metadatos SPSS y valida métricas de financiamiento rural, empleo y diversificación productiva sobre el universo censal.
+Posee un pipeline reproducible en un solo nodo que elimina por completo las dependencias de Python y los entornos mixtos mediante un único binario CLI en Rust (`cenagro-cli` con subcomandos `download`, `ingest` y `transform`), empaquetado en un contenedor OCI ejecutable con Podman o cualquier motor Docker. Integrado con `ambers`, Apache DataFusion, DuckDB y Typst, procesa `262,546` fincas y `380` variables en `600.04 ms` en compilación de producción (`3.20 s` de ingesta; `7.08 s` y `37.48 s` en perfil `debug`), preserva la trazabilidad de metadatos SPSS y valida métricas de financiamiento rural, empleo y diversificación productiva sobre el universo censal.
 
 #### 3.2 ¿Cuál considera que es el principal aporte de esos resultados?
 Demostrar que una arquitectura *Modern Data Stack* en un solo nodo (basada en almacenamiento columnar abierto Apache Arrow/Parquet, ejecución contenerizada y compilación científica reproducible) permite transformar microdatos censales heredados en formato SPSS (`.sav`) en hallazgos estadísticos auditables sin requerir clústeres distribuidos ni software estadístico propietario.
