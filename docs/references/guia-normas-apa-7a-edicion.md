@@ -1,3 +1,9 @@
+> **Descripción:** Guía práctica de referencia sobre las Normas APA 7.ª edición en español (estructura del manuscrito, formato, citas en el texto, referencias bibliográficas, tablas y figuras).  
+> **Fuente / Autoría:** Compilación basada en <https://normas-apa.org/> (originalmente basada en el *Publication Manual of the American Psychological Association*, 7.ª edición).  
+> **Descargo de responsabilidad:** Los autores de este repositorio **no son propietarios ni reclaman derechos de autoría** sobre esta guía ni sobre el estándar APA. Todos los derechos pertenecen a sus respectivos autores y titulares; se conserva únicamente como referencia académica para la redacción del artículo.
+
+---
+
 # Guía Normas APA
 **7a edición**
 

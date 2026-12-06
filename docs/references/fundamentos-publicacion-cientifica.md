@@ -1,3 +1,9 @@
+> **Descripción:** Documento de lectura académica sobre fundamentos de la publicación científica, identificación del potencial publicable, criterios de selección de revistas y estructura de artículos científicos.  
+> **Fuente / Autoría:** Universidad Nacional Autónoma de Nicaragua, Managua (UNAN-Managua) — Material docente de la Unidad I.  
+> **Descargo de responsabilidad:** Los autores de este repositorio **no son propietarios ni reclaman derechos de autoría** sobre este material. Todos los derechos corresponden exclusivamente a sus autores e institución emisora (UNAN-Managua); se conserva únicamente como referencia académica y formativa.
+
+---
+
 # UNIVERSIDAD NACIONAL AUTÓNOMA DE NICARAGUA, MANAGUA
 
 **UNAN - MANAGUA**

@@ -174,7 +174,7 @@ Este repositorio aplica un modelo de licenciamiento diferenciado para salvaguard
 * **Pipeline ETL y Software:** Licencia **[MIT](LICENSE)** — Copyright (c) 2026 **José Daniel Miranda Pérez**.
 * **Artículo Científico y Documentación:** Licencia **[Creative Commons CC-BY 4.0](LICENSE)** — Copyright (c) 2026 **Kendall Ezequiel Aguilar Rodríguez, José Daniel Miranda Pérez, Ricardo Alberto Oyarzo Morales, Luis David Medrano Dávila**.
 * **Dataset Procesado:** Licencia **[CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)** — Creado por **José Daniel Miranda Pérez** en Zenodo ([10.5281/zenodo.20652059](https://zenodo.org/records/20652059)).
-* **Documentos Oficiales:** Publicaciones oficiales de INIDE, MAGFOR y GRUN conservadas para reproducibilidad científica bajo [Uso Justo y Descargo de Responsabilidad](paper/reference_documents/README.md).
+* **Documentos Oficiales:** Publicaciones oficiales de INIDE, MAGFOR y GRUN conservadas para reproducibilidad científica bajo [Uso Justo y Descargo de Responsabilidad](docs/references/README.md).
 
 ---
 

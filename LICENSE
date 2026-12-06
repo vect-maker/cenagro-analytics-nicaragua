@@ -67,4 +67,4 @@ Los microdatos normalizados en formato Parquet se distribuyen en acceso abierto 
 
 ## 4. Documentos de Referencia de Terceros
 
-Los documentos oficiales en formato PDF preservados en `paper/reference_documents/` pertenecen a sus respectivas instituciones gubernamentales (INIDE, MAGFOR, PGR/GRUN) y se conservan exclusivamente con fines académicos, de cita y verificación de reproducibilidad (Uso Justo). Consulte `paper/reference_documents/README.md` para el descargo de responsabilidad detallado.
+Los documentos oficiales transcritos en formato Markdown y preservados en `docs/references/` pertenecen a sus respectivas instituciones gubernamentales (INIDE, MAGFOR, PGR/GRUN) y se conservan exclusivamente con fines académicos, de cita y verificación de reproducibilidad (Uso Justo). Consulte `docs/references/README.md` para el descargo de responsabilidad detallado.

@@ -115,7 +115,7 @@ La relevancia científica del trabajo reside en demostrar metodológicamente que
 #### Momento 9. Revise el uso responsable de fuentes
 
 * **Estado verificado en `paper/references.bib` y `paper/main.typ`:**
-  * Las `11` referencias actuales fueron auditadas con `bib_lint.py` (`0` errores, `0` advertencias), Crossref API, Zenodo API y cotejo con los PDFs oficiales locales en `paper/reference_documents/`.
+  * Las `11` referencias actuales fueron auditadas con `bib_lint.py` (`0` errores, `0` advertencias), Crossref API, Zenodo API y cotejo con las transcripciones oficiales locales en `docs/references/`.
   * El manuscrito utiliza estilo **APA 7.ª edición** en Typst (`#bibliography("references.bib", style: "apa")`), alineado con [docs/references/guia-normas-apa-7a-edicion.md](references/guia-normas-apa-7a-edicion.md); el `.bib` puede importarse en **Zotero** ([docs/references/tutorial-completo-zotero.md](references/tutorial-completo-zotero.md)) o **Mendeley** ([docs/references/tutorial-completo-mendeley.md](references/tutorial-completo-mendeley.md)) si se requiere envío en Word/Google Docs.
   * **Pendiente al redactar el artículo metodológico:** Incorporar citas técnicas verificadas para los componentes centrales de la arquitectura (DuckDB, Apache Arrow / DataFusion y publicación reproducible) y retirar los capítulos curriculares propios de la monografía.
 

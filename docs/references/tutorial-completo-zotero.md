@@ -1,3 +1,9 @@
+> **Descripción:** Transcripción estructurada de un videotutorial completo sobre la instalación, sincronización, extensión de navegador y uso de Zotero con Microsoft Word y Google Docs para la gestión de citas y referencias.  
+> **Fuente / Autoría:** Fabián (YouTube) — <https://youtu.be/nTk_9DgiUuQ?si=P7M5g9jRdYvX4GyE>  
+> **Descargo de responsabilidad:** Los autores de este repositorio **no son propietarios ni reclaman derechos de autoría** sobre el contenido original de este tutorial ni sobre la plataforma Zotero. Todos los derechos corresponden a su creador original; se conserva únicamente como nota de referencia académica.
+
+---
+
 # Tutorial completo de Zotero
 
 *Transcripción de video (Fabián)*  

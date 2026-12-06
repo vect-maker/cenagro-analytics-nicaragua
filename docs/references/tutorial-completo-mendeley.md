@@ -1,3 +1,9 @@
+> **Descripción:** Transcripción estructurada de un videotutorial introductorio sobre la instalación, configuración y uso del gestor de referencias bibliográficas Mendeley (versión web, escritorio, *Web Importer* y *Mendeley Cite*).  
+> **Fuente / Autoría:** Video en YouTube — <https://youtu.be/PDhhmKkwxrY?si=VO-x9hNb7XtMxaGV>  
+> **Descargo de responsabilidad:** Los autores de este repositorio **no son propietarios ni reclaman derechos de autoría** sobre el contenido original de este tutorial ni sobre la plataforma Mendeley. Todos los derechos corresponden a su creador original; se conserva únicamente como nota de referencia académica.
+
+---
+
 # Cómo usar Mendeley
 
 *Transcripción de video*  
