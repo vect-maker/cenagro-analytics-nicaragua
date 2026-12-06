@@ -1,4 +1,4 @@
-#import "metadata.typ": *
+#import "../metadata.typ": *
 #import "content/abstract.typ": (
   resumen-es,
   palabras-clave-es,

@@ -1,11 +1,11 @@
 #import "slides-template.typ": *
-#import "charts.typ": *
-#import "metadata.typ": *
-#import "content/objectives.typ": *
-#import "content/figures.typ": fig-caption, fig-ref
-#import "diagrams/diagram-ingest.typ": diagram-ingest
-#import "diagrams/diagram-etl.typ": diagram-etl
-#import "diagrams/diagram-warehouse.typ": diagram-warehouse
+#import "../charts.typ": *
+#import "../metadata.typ": *
+#import "../monograph/content/objectives.typ": *
+#import "../figures.typ": fig-caption, fig-ref
+#import "../diagrams/diagram-ingest.typ": diagram-ingest
+#import "../diagrams/diagram-etl.typ": diagram-etl
+#import "../diagrams/diagram-warehouse.typ": diagram-warehouse
 
 #show: cenagro-theme.with()
 
@@ -25,7 +25,7 @@
 
 #speaker-marker("A")
 
-#let universe-data = csv("data/census_universe.csv").slice(1).at(0)
+#let universe-data = csv("../data/census_universe.csv").slice(1).at(0)
 
 // --- SECCIÓN SUPERIOR: UNIVERSO CENSAL Y BRECHA EMPÍRICA ---
 #grid(
@@ -411,7 +411,7 @@
     ]
   ),
   feature-card(
-    icon: image("images/presentation/logos/spss.png"),
+    icon: image("../images/presentation/logos/spss.png"),
     badge-fill: white,
     title: [Población Censal],
     subtitle: [227,541 fincas (universo exhaustivo)],
@@ -429,7 +429,7 @@
     ]
   ),
   feature-card(
-    icon: image("images/presentation/logos/parquet.svg"),
+    icon: image("../images/presentation/logos/parquet.svg"),
     badge-fill: white,
     title: [Unidad de Análisis],
     subtitle: [Explotación Agropecuaria (EA)],
@@ -463,7 +463,7 @@
   columns: (1fr, 1fr, 1fr),
   gutter: 14pt,
   feature-card(
-    icon: image("images/presentation/logos/rust.svg"),
+    icon: image("../images/presentation/logos/rust.svg"),
     badge-fill: white,
     title: [Seguridad en Rust],
     subtitle: [Zero-GC & Type-Safe],
@@ -481,7 +481,7 @@
     ]
   ),
   feature-card(
-    icon: image("images/presentation/logos/datafusion.svg"),
+    icon: image("../images/presentation/logos/datafusion.svg"),
     badge-fill: white,
     title: [Downcasting y Caché],
     subtitle: [Alineación con CPU L1/L2],
@@ -499,7 +499,7 @@
     ]
   ),
   feature-card(
-    icon: image("images/presentation/logos/parquet.svg"),
+    icon: image("../images/presentation/logos/parquet.svg"),
     badge-fill: white,
     title: [Compresión y Métricas],
     subtitle: [Artefacto farms.parquet],
@@ -533,7 +533,7 @@
   columns: (1fr, 1fr, 1fr),
   gutter: 12pt,
   feature-card(
-    icon: image("images/presentation/logos/duckdb-icon.svg"),
+    icon: image("../images/presentation/logos/duckdb-icon.svg"),
     badge-fill: white,
     title: [Motor OLAP Embebido],
     subtitle: [Rigor estadístico sin sesgos],
@@ -551,7 +551,7 @@
     ]
   ),
   feature-card(
-    icon: image("images/presentation/logos/evidence.svg"),
+    icon: image("../images/presentation/logos/evidence.svg"),
     badge-fill: white,
     title: [Trifecta de Consumo],
     subtitle: [CLI, Portal BI y Publicación],
@@ -569,7 +569,7 @@
     ]
   ),
   feature-card(
-    icon: image("images/presentation/logos/typst.svg"),
+    icon: image("../images/presentation/logos/typst.svg"),
     badge-fill: white,
     title: [Paper-as-Code],
     subtitle: [Reproducibilidad absoluta],

@@ -1,4 +1,4 @@
-#import "charts.typ": (
+#import "../charts.typ": (
   chart-embudo,
   chart-fuentes,
   chart-intensidad,
@@ -6,7 +6,7 @@
   chart-complejidad,
   chart-vocacion,
 )
-#import "metadata.typ": (
+#import "../metadata.typ": (
   title,
   authors,
   tutor,
@@ -30,7 +30,7 @@
   objetivo-especifico-2,
   objetivo-especifico-3,
 )
-#import "content/figures.typ": figures-data
+#import "../figures.typ": figures-data
 
 #set document(
   title: title,
@@ -97,7 +97,7 @@
   ]
 
   #v(0.3cm)
-  #image("images/image.jpg", width: 5.2cm)
+  #image("../images/image.jpg", width: 5.2cm)
 
   #v(0.3cm)
   #text(weight: "bold", size: 12pt)[
@@ -524,7 +524,7 @@ A partir de los hallazgos cuantitativos y de la experiencia en el desarrollo del
 // ==========================================
 = Referencias
 
-#bibliography("references.bib", style: "apa", title: none)
+#bibliography("../references.bib", style: "apa", title: none)
 
 #pagebreak()
 

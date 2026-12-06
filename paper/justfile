@@ -34,19 +34,25 @@ compile:
 [no-cd]
 compile-monograph:
     mkdir -p docs
-    just paper run-typst compile paper/main.typ docs/main.pdf
+    just paper run-typst compile --root paper paper/monograph/main.typ docs/main.pdf
+
+# Compile the scientific article to docs/article.pdf
+[no-cd]
+compile-article:
+    mkdir -p docs
+    just paper run-typst compile --root paper paper/article/article.typ docs/article.pdf
 
 # Compile the JUDC abstract form to docs/abstract.pdf
 [no-cd]
 compile-abstract:
     mkdir -p docs
-    just paper run-typst compile paper/abstract.typ docs/abstract.pdf
+    just paper run-typst compile --root paper paper/monograph/abstract.typ docs/abstract.pdf
 
 # Compile the presentation slides to docs/slides.pdf
 [no-cd]
 compile-slides:
     mkdir -p docs
-    just paper run-typst compile --font-path paper/fonts paper/slides.typ docs/slides.pdf
+    just paper run-typst compile --root paper --font-path paper/fonts paper/slides/slides.typ docs/slides.pdf
 
 # Render Mermaid architecture diagrams to PNGs
 [no-cd]
@@ -66,32 +72,44 @@ export-data:
 [no-cd]
 preview:
     mkdir -p paper/preview
-    just paper run-typst compile --format png --ppi 150 paper/main.typ paper/preview/main-{n}.png
+    just paper run-typst compile --root paper --format png --ppi 150 paper/monograph/main.typ paper/preview/main-{n}.png
+
+# Render article preview PNGs
+[no-cd]
+preview-article:
+    mkdir -p paper/preview
+    just paper run-typst compile --root paper --format png --ppi 150 paper/article/article.typ paper/preview/article-{n}.png
 
 # Render abstract preview PNGs
 [no-cd]
 preview-abstract:
     mkdir -p paper/preview
-    just paper run-typst compile --format png --ppi 150 paper/abstract.typ paper/preview/abstract-{n}.png
+    just paper run-typst compile --root paper --format png --ppi 150 paper/monograph/abstract.typ paper/preview/abstract-{n}.png
 
 # Render slide preview PNGs
 [no-cd]
 preview-slides:
     mkdir -p paper/preview/slides
     rm -f paper/preview/slides/*.png
-    just paper run-typst compile --font-path paper/fonts --format png --ppi 150 paper/slides.typ paper/preview/slides/slide-{n}.png
+    just paper run-typst compile --root paper --font-path paper/fonts --format png --ppi 150 paper/slides/slides.typ paper/preview/slides/slide-{n}.png
 
 # Watch monograph for live recompilation
 [no-cd]
 watch:
     mkdir -p docs
-    just paper run-typst watch paper/main.typ docs/main.pdf
+    just paper run-typst watch --root paper paper/monograph/main.typ docs/main.pdf
+
+# Watch article for live recompilation
+[no-cd]
+watch-article:
+    mkdir -p docs
+    just paper run-typst watch --root paper paper/article/article.typ docs/article.pdf
 
 # Watch slides for live recompilation
 [no-cd]
 watch-slides:
     mkdir -p docs
-    just paper run-typst watch --font-path paper/fonts paper/slides.typ docs/slides.pdf
+    just paper run-typst watch --root paper --font-path paper/fonts paper/slides/slides.typ docs/slides.pdf
 
 # Generate visual comparison PNGs for the monograph
 [no-cd]
@@ -106,4 +124,4 @@ compare-slides:
     mkdir -p paper/comparison/slides/original paper/comparison/slides/typst
     rm -f paper/comparison/slides/original/*.png paper/comparison/slides/typst/*.png
     pdftoppm -png -r 150 "diapositivaJUDC.pdf" paper/comparison/slides/original/slide
-    just paper run-typst compile --font-path paper/fonts --format png --ppi 150 paper/slides.typ paper/comparison/slides/typst/slide-{n}.png
+    just paper run-typst compile --root paper --font-path paper/fonts --format png --ppi 150 paper/slides/slides.typ paper/comparison/slides/typst/slide-{n}.png

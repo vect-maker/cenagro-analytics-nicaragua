@@ -555,7 +555,7 @@
   let self = utils.merge-dicts(
     self,
     config-page(
-      background: place(top + left, image("images/presentation/background-content.png", width: 960pt, height: 540pt)),
+      background: place(top + left, image("../images/presentation/background-content.png", width: 960pt, height: 540pt)),
       header: header,
       margin: (left: 66pt, right: 66pt, top: 98pt, bottom: 20pt),
     ),
@@ -688,7 +688,7 @@
     self,
     config-common(freeze-slide-counter: true),
     config-page(
-      background: place(top + left, image("images/presentation/background-title.png", width: 960pt, height: 540pt)),
+      background: place(top + left, image("../images/presentation/background-title.png", width: 960pt, height: 540pt)),
       margin: 0pt,
       header: none,
       footer: none,
@@ -813,7 +813,7 @@
     self,
     config-common(freeze-slide-counter: true),
     config-page(
-      background: place(top + left, image("images/presentation/background-ending.png", width: 960pt, height: 540pt)),
+      background: place(top + left, image("../images/presentation/background-ending.png", width: 960pt, height: 540pt)),
       margin: 0pt,
       header: none,
       footer: none,
