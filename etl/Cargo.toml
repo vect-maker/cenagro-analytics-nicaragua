@@ -6,12 +6,10 @@ edition = "2024"
 [dependencies]
 ambers = "0.6"
 anyhow = "1.0"
-arrow_57 = { package = "arrow", version = "57" }
-arrow-ipc = "60.2"
 clap = { version = "4", features = ["derive", "env"] }
 datafusion = "56.0"
 indicatif = "0.18"
-parquet = "60.2"
+parquet = "57"
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

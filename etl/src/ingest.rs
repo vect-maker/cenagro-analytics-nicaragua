@@ -5,7 +5,6 @@ use parquet::file::properties::WriterProperties;
 use serde::Serialize;
 use std::collections::BTreeMap;
 use std::fs::{self, File};
-use std::io::Cursor;
 use std::path::Path;
 
 const TARGET_FILES: &[(&str, &str)] = &[
@@ -63,28 +62,8 @@ fn convert_to_parquet(sav_path: &Path, stem: &str, out_dir: &Path) -> Result<()>
         out_dir.display()
     );
 
-    let (batch_57, meta) = ambers::read_sav(sav_path)
+    let (batch, meta) = ambers::read_sav(sav_path)
         .with_context(|| format!("Failed to read SPSS file '{}'", sav_path.display()))?;
-
-    // Bridge ambers (arrow 57) -> parquet (arrow 60) safely via Arrow IPC stream
-    let mut ipc_buf = Vec::new();
-    {
-        let mut ipc_writer =
-            arrow_57::ipc::writer::StreamWriter::try_new(&mut ipc_buf, &batch_57.schema())
-                .context("Failed to initialize Arrow 57 IPC writer")?;
-        ipc_writer
-            .write(&batch_57)
-            .context("Failed to serialize Arrow 57 batch")?;
-        ipc_writer
-            .finish()
-            .context("Failed to finish Arrow 57 IPC stream")?;
-    }
-    let mut ipc_reader = arrow_ipc::reader::StreamReader::try_new(Cursor::new(ipc_buf), None)
-        .context("Failed to initialize Arrow 60 IPC reader")?;
-    let batch = ipc_reader
-        .next()
-        .context("Empty Arrow IPC stream")?
-        .context("Failed to decode Arrow 60 batch")?;
 
     let variable_value_labels = meta
         .variable_value_labels
