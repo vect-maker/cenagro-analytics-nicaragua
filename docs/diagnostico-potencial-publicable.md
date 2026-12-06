@@ -4,7 +4,7 @@
 ## CURSO DE REDACCIÓN Y PUBLICACIÓN DE ARTÍCULO CIENTÍFICO
 **Unidad I. Fundamentos de la publicación científica**  
 **Actividad 2.1 Diagnóstico de potencial publicable del artículo científico**  
-*Diagnóstico completado a partir del proyecto de investigación CENAGRO 2011 (`paper/main.typ`)*
+*Diagnóstico completado a partir del proyecto de investigación CENAGRO 2011 (`paper/main.typ`) y las guías en `docs/references/`*
 
 ---
 
@@ -117,7 +117,7 @@ La relevancia científica del estudio radica en superar el sesgo de agregación 
 * **Estado verificado en `paper/references.bib` y `paper/main.typ`:**
   * Todas las referencias (`11` entradas) fueron auditadas mediante `bib_lint.py` (`0` errores, `0` advertencias), Crossref API, Zenodo API y cotejo directo con los PDFs oficiales locales en `paper/reference_documents/`.
   * Se corrigieron dos citas descontextualizadas de `@cenagro2013` en la introducción y estado del arte, sustituyéndolas por `@boucher2005` y `@nicaragua2007ley640`, y se incorporaron `@feder1990`, `@seven2020` y `@lin2011` para respaldar las secciones de empleo rural y diversificación productiva.
-  * El manuscrito utiliza estilo **APA** en Typst (`#bibliography("references.bib", style: "apa")`).
+  * El manuscrito utiliza estilo **APA 7.ª edición** en Typst (`#bibliography("references.bib", style: "apa")`), alineado con [docs/references/guia-normas-apa-7a-edicion.md](references/guia-normas-apa-7a-edicion.md); además, el archivo `.bib` puede importarse directamente en **Zotero** ([docs/references/tutorial-completo-zotero.md](references/tutorial-completo-zotero.md)) o **Mendeley** ([docs/references/tutorial-completo-mendeley.md](references/tutorial-completo-mendeley.md)) si la revista exige envío en Word/Google Docs.
   * **Pendiente menor:** Agregar referencia formal para la mención a Amartya Sen / PNUD en la justificación (`paper/main.typ`, línea 204).
 
 ---
@@ -126,7 +126,7 @@ La relevancia científica del estudio radica en superar el sesgo de agregación 
 
 1. **Título preliminar:** *Acceso al financiamiento, absorción laboral y diversificación productiva en las explotaciones agropecuarias de Nicaragua: evidencia censal a partir del IV CENAGRO 2011*.
 2. **Nivel de avance:** Monografía base completa y compilada (`docs/main.pdf`), resumen JUDC (`docs/abstract.pdf`), presentación (`docs/slides.pdf`), pipeline reproducible (`cenagro-cli` + DuckDB) y dataset depositado en Zenodo (`10.5281/zenodo.20652059`).
-3. **Siguiente paso:** Ajustar el manuscrito al formato de artículo científico de *La Calera* (resumiendo los capítulos curriculares y de ingeniería en una sección de *Materiales y Métodos* concisa) y guardar el entregable final como `Producto1_SuNombre`.
+3. **Siguiente paso:** Transformar la monografía base en artículo científico bajo arquitectura IMRyD (según [docs/references/fundamentos-publicacion-cientifica.md](references/fundamentos-publicacion-cientifica.md), §6.1 y §6.3), resumiendo los capítulos curriculares y de ingeniería en una sección concisa de *Materiales y Métodos*, ajustando el formato a *La Calera* / APA 7.ª edición y guardando el entregable final como `Producto1_SuNombre`.
 
 ---
 
