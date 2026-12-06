@@ -4,6 +4,7 @@ use reqwest::Client;
 use std::path::Path;
 use tokio::fs::{self, File};
 use tokio::io::AsyncWriteExt;
+use tracing::info;
 
 const SOURCES: &[(&str, &str)] = &[
     (
@@ -35,11 +36,11 @@ pub async fn download_all(out_dir: &str, force: bool) -> Result<()> {
     for (url, filename) in SOURCES {
         let dest = out_path.join(filename);
         if dest.exists() && !force {
-            println!("Skipping {filename} (already exists)");
+            info!(file = %filename, "Skipping download; file already exists");
             continue;
         }
 
-        println!("Downloading {filename}...");
+        info!(file = %filename, "Downloading source file");
         download_file(&client, url, &dest, filename).await?;
     }
 

@@ -7,12 +7,38 @@ use cenagro_cli::saver;
 use clap::Parser;
 use datafusion::prelude::*;
 use std::time::Instant;
+use tracing::{info, info_span};
+use tracing_subscriber::EnvFilter;
 
 #[global_allocator]
 static ALLOC: snmalloc_rs::SnMalloc = snmalloc_rs::SnMalloc;
 
+fn init_tracing(verbose: bool) {
+    let default_level = if verbose {
+        "cenagro_cli=debug"
+    } else {
+        "cenagro_cli=info"
+    };
+    let filter =
+        EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new(default_level));
+
+    tracing_subscriber::fmt()
+        .with_env_filter(filter)
+        .with_target(false)
+        .compact()
+        .init();
+}
+
 async fn run_transform(args: TransformArgs) -> Result<()> {
-    println!("Starting processing of data");
+    let _span = info_span!(
+        "transform",
+        farms = %args.farms_path,
+        parcels = %args.parcels_path,
+        out_dir = %args.out_dir
+    )
+    .entered();
+
+    info!("Starting transformation pipeline");
     let timer = Instant::now();
 
     std::fs::create_dir_all(&args.out_dir)?;
@@ -27,15 +53,17 @@ async fn run_transform(args: TransformArgs) -> Result<()> {
     let farms = pipelines::dataset_join::run_dataset_join_pipeline(&ctx, farms, parcels).await?;
     let farms = pipelines::metrics::run_metrics_pipeline(&ctx, farms).await?;
 
-    saver::save_data(farms, &format!("{}/farms.parquet", &args.out_dir)).await?;
+    let out_file = format!("{}/farms.parquet", &args.out_dir);
+    saver::save_data(farms, &out_file).await?;
 
-    println!("Finished in {:.2?}", timer.elapsed());
+    info!(output = %out_file, elapsed = ?timer.elapsed(), "Transformation complete");
     Ok(())
 }
 
 #[tokio::main]
 async fn main() -> Result<()> {
     let cli = Cli::parse();
+    init_tracing(cli.verbose);
 
     match cli.command {
         Commands::Download(args) => download::download_all(&args.out_dir, args.force).await,

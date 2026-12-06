@@ -4,6 +4,10 @@ use clap::{Args, Parser, Subcommand};
 #[derive(Parser, Debug)]
 #[command(name = "cenagro-cli", version, about = "CENAGRO 2011 data pipeline CLI")]
 pub struct Cli {
+    /// Enable verbose debug logging (overridden by RUST_LOG)
+    #[arg(short, long, global = true)]
+    pub verbose: bool,
+
     #[command(subcommand)]
     pub command: Commands,
 }

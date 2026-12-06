@@ -6,6 +6,7 @@ use serde::Serialize;
 use std::collections::BTreeMap;
 use std::fs::{self, File};
 use std::path::Path;
+use tracing::{info, warn};
 
 const TARGET_FILES: &[(&str, &str)] = &[
     (
@@ -39,7 +40,7 @@ pub fn ingest_all(in_dir: &str, out_dir: &str) -> Result<()> {
     for (sav_filename, stem) in TARGET_FILES {
         let sav_path = in_path.join(sav_filename);
         if !sav_path.exists() {
-            println!("Skipping {}: file does not exist.", sav_path.display());
+            warn!(path = %sav_path.display(), "Skipping missing .sav file");
             continue;
         }
         convert_to_parquet(&sav_path, stem, out_path)?;
@@ -57,10 +58,10 @@ pub fn ingest_all(in_dir: &str, out_dir: &str) -> Result<()> {
 }
 
 fn convert_to_parquet(sav_path: &Path, stem: &str, out_dir: &Path) -> Result<()> {
-    println!(
-        "Converting '{}' to Parquet and JSON metadata in '{}'...",
-        sav_path.display(),
-        out_dir.display()
+    info!(
+        src = %sav_path.display(),
+        out_dir = %out_dir.display(),
+        "Converting .sav to Bronze Parquet and JSON metadata"
     );
 
     let (batch, meta) = ambers::read_sav(sav_path)
@@ -106,13 +107,13 @@ fn convert_to_parquet(sav_path: &Path, stem: &str, out_dir: &Path) -> Result<()>
     writer.write(&batch).context("Failed to write Parquet batch")?;
     writer.close().context("Failed to close Parquet writer")?;
 
-    println!(
-        "✓ Created {} ({} rows, {} columns)",
-        parquet_path.display(),
-        batch.num_rows(),
-        batch.num_columns()
+    info!(
+        path = %parquet_path.display(),
+        rows = batch.num_rows(),
+        cols = batch.num_columns(),
+        "Created Bronze Parquet"
     );
-    println!("✓ Created {}", meta_path.display());
+    info!(path = %meta_path.display(), "Created metadata JSON");
 
     Ok(())
 }
