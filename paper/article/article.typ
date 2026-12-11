@@ -1,7 +1,5 @@
 #import "../metadata.typ": (
   authors,
-  date,
-  location,
   university,
   campus,
   area,
@@ -9,14 +7,20 @@
   career,
 )
 
-#let article-title = "Arquitectura reproducible en un solo nodo para la ingesta y análisis OLAP de microdatos censales SPSS mediante Rust, Apache DataFusion y DuckDB: validación con el IV CENAGRO de Nicaragua"
+#let article-title = "Procesamiento reproducible y contenerizado de microdatos censales SPSS en un solo nodo con Rust, DataFusion y DuckDB"
 
 #let lead-author = authors.at(0)
+#let article-date = datetime.today(offset: -6)
+#let months-es = (
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+)
+#let article-location = "Managua, " + str(article-date.day()) + " de " + months-es.at(article-date.month() - 1) + " de " + str(article-date.year())
 
 #set document(
   title: article-title,
   author: lead-author.formal-name,
-  date: date,
+  date: article-date,
 )
 
 #set page(
@@ -67,7 +71,7 @@
   #text(size: 10pt, style: "italic", fill: luma(60))[
     #university, #campus \
     #area, Departamento de #department, #career \
-    #location
+    #article-location
   ]
 ]
 

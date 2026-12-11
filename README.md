@@ -1,76 +1,81 @@
-# Proyecto Integrador III: Data Analytics Ecosystem (CENAGRO 2011)
+# CENAGRO 2011 Analytics Ecosystem (Nicaragua)
 
-Este repositorio contiene una solución de ingeniería de datos integral para procesar, modelar y visualizar los resultados del **IV Censo Nacional Agropecuario de Nicaragua (CENAGRO 2011)**. El proyecto implementa una arquitectura de **Modern Data Stack** local, diseñada para maximizar la eficiencia computacional en hardware limitado.
+> 🌐 **Language:** **English** | [Español](README.es.md)
 
-## 🌐 Despliegue Público
-La versión compilada de este informe se sirve estáticamente al público en la siguiente dirección:
-**[cenagro-analytics-ni.netlify.app](https://cenagro-analytics-ni.netlify.app)**
+A reproducible, code-first, single-node data engineering pipeline for ingesting, transforming, modeling, and analyzing microdata from Nicaragua's **IV National Agricultural Census (CENAGRO 2011)**. Built around a local **Medallion Lakehouse** discipline using **Rust** (`ambers` + **Apache DataFusion**), **Apache Parquet**, **DuckDB**, **Podman**, **Just**, and **Typst**.
 
-## 🗄️ Dataset de Investigación (Open Access)
-Los microdatos transformados, normalizados y anonimizados utilizados en esta investigación están disponibles públicamente para fines académicos y científicos.
+---
+
+## 🌐 Public BI Deployment (Legacy / Archived)
+
+The static Evidence.dev analytics portal remains publicly accessible for reference:
+**[cenagro-analytics-ni.netlify.app](https://cenagro-analytics-ni.netlify.app)** *(deprecated / unmaintained; see [analytics/README.md](analytics/README.md))*.
+
+## 🗄️ Open-Access Research Dataset
+
+The cleaned, downcasted, and denormalized CENAGRO 2011 microdata is publicly available in columnar Parquet format:
 
 * **DOI:** [10.5281/zenodo.20652059](https://zenodo.org/records/20652059)
-* **Formato:** Parquet (Optimizado para lectura columnar/OLAP).
-* **Licencia:** CC-BY 4.0 (Atribución Internacional).
-* **Descripción:** Dataset resultante del pipeline ETL, que contiene los registros del CENAGRO 2011 tras el proceso de *downcasting*, tipificación estricta y desnormalización de tablas de hechos (Facts) y dimensiones (Dims).
+* **Format:** Apache Parquet (`zstd`-compressed)
+* **License:** CC-BY 4.0 (International Attribution)
+* **Description:** Silver-layer farm-level dataset (`farms.parquet`) resulting from the Rust ETL pipeline (`cenagro-cli`), joining farm and parcel records with strict typing and derived analytical metrics.
 
-> **Nota para investigadores:** Este dataset se distribuye en formato Parquet para garantizar la compatibilidad con motores analíticos modernos (DuckDB, Apache Arrow, Polars). Se recomienda consultar la documentación de la capa semántica en la sección de `/pages` para comprender el diccionario de variables y matrices de indicadores (One-Hot Encoding) aplicadas.
-
-## 🚀 Capacidades del Sistema
-
-*   **Procesamiento de Alto Rendimiento:** Motor ETL desarrollado en **Rust** utilizando **Apache DataFusion** para transformaciones vectorizadas y multihilo sobre memoria columnar **Arrow**.
-*   **Arquitectura Desacoplada:** Separación estricta entre la ingesta (Python), transformación pesada (Rust), orquestación (Just), almacenamiento (DuckDB) y visualización (Evidence.dev).
-*   **Análisis OLAP Eficiente:** Uso de **DuckDB** como motor analítico *in-process*, permitiendo consultas complejas sobre archivos Parquet con un consumo mínimo de memoria.
-*   **Capa de Presentación como Código:** Portal de BI estático generado mediante **Evidence.dev**, donde los gráficos y métricas se definen mediante Markdown y SQL.
-*   **Infraestructura Atómica:** Despliegue contenerizado mediante **Podman** (daemonless/rootless), garantizando la reproducibilidad del entorno sobre sistemas operativos inmutables como **Aurora Fedora**.
+> **Note for researchers:** The dataset is optimized for modern columnar/OLAP engines (DuckDB, Apache Arrow, Apache DataFusion, Polars).
 
 ---
 
-## 📂 Estructura del Repositorio
+## 🚀 Architecture & Capabilities
 
-| Directorio | Propósito |
+* **Unified Rust CLI (`cenagro-cli`):** Built with `clap`, `reqwest`, `ambers`, and `Apache DataFusion`, consolidating `.sav` download, lossless Bronze Parquet + JSON metadata ingestion, and vectorized Silver transformation into a single statically compiled binary.
+* **Local Medallion Pattern (No External Cloud Services):**
+  * **Raw (`data/raw/`):** Unmodified official `.sav` binary files from INIDE.
+  * **Bronze (`data/bronze/`):** Lossless `.sav` → Parquet conversion (`ambers`) + extracted semantic dictionaries (`*-metadata.json`).
+  * **Silver (`data/silver/`):** Typed, downcasted (`UInt8`/`UInt16`/`Float32`), missing-value normalized, farm–parcel joined wide table with derived metrics (`farms.parquet`).
+  * **Gold (`warehouse/` & `paper/data/`):** Star-schema dimensional model, SQL views (`UNPIVOT`), and pre-aggregated CSV exports in **DuckDB** (`warehouse.duckdb`).
+* **Code-First & Plain-Text Reproducibility:** Source code, SQL, Typst manuscripts, CeTZ charts, BibTeX, and Containerfiles are plain text, orchestrated deterministically with **Just** and isolated in rootless **Podman** containers.
+* **Typesetting as Code (`Typst`):** Monograph, methodological scientific article, JUDC abstract, and slides compiled reproducibly to `docs/*.pdf`.
+
+---
+
+## 📂 Repository Structure
+
+| Directory | Purpose |
 | :--- | :--- |
-| `etl/` | CLI unificado en **Rust** (`cenagro-cli`) para descarga, ingesta `.sav` (`ambers`) y transformación (**DataFusion**). |
-| `warehouse/` | Almacén analítico en **DuckDB** (`warehouse.duckdb`) y scripts SQL (`sql/`) para dimensiones, vistas y exportación de datos. |
-| `analytics/` | *(Archivado / Legacy)* Portal de visualización previo en **Evidence.dev**. |
-| `paper/` | Monografía, artículo científico, resumen JUDC y diapositivas en **Typst**. |
-| `infra/` | Definiciones de contenedores (**Containerfiles**) para Rust, Typst y el portal legado de BI. |
-| `mappings/` | Diccionarios maestros en CSV para la tipificación de variables geográficas y categóricas. |
+| `etl/` | Unified **Rust** CLI (`cenagro-cli`) for download, `.sav` ingestion (`ambers`), and vectorized transformation (**DataFusion**). |
+| `warehouse/` | **DuckDB** analytical warehouse (`warehouse.duckdb`) and SQL scripts (`sql/`) for dimensions, views, and CSV exports. |
+| `analytics/` | *(Archived / Legacy)* Static BI portal built with **Evidence.dev**. |
+| `paper/` | **Typst** monograph (`monograph/`), scientific article (`article/`), JUDC abstract, and presentation slides (`slides/`). |
+| `infra/` | OCI **Containerfile** definitions for Rust compiler/runtime, Typst, and legacy Evidence.dev. |
+| `mappings/` | Master CSV dimension dictionaries for geographic and categorical variables. |
+| `docs/` | Compiled PDFs, publication diagnostics, writing guides, and English technical notes (`docs/notes/`). |
 
 ---
 
-## Requisitos de Sistema
+## 💻 System Requirements
 
-Este proyecto asume un entorno de desarrollo profesional en Linux (preferiblemente distribuciones basadas en **Fedora Aurora** o **Bazzite**) y requiere las siguientes herramientas instaladas para la ejecución, orquestación y edición del pipeline:
+Developed and tested on **Fedora Aurora** (Linux). The `justfile` recipes execute **Bash** commands and work across the Linux ecosystem (and can also run on **macOS** or **Windows** via **WSL** with `podman`, `just`, and `bash` installed).
 
-### Herramientas de Ejecución Obligatorias
-*   **Podman**: Motor de contenedores *daemonless* y *rootless* utilizado para aislar el entorno de compilación de Rust y el servidor de BI.
-*   **Just**: Orquestador de comandos (`justfile`) que automatiza el flujo de trabajo entre los diferentes componentes del sistema.
-*   **DuckDB**: Motor analítico OLAP utilizado para la construcción del warehouse y la ejecución de consultas sobre archivos Parquet.
+### Required Tools
+* **Podman:** Daemonless, rootless OCI container engine for isolated Rust and Typst execution.
+* **Just:** Deterministic task runner (`justfile`) orchestrating all pipeline stages.
+* **DuckDB:** Embedded OLAP database engine for building and querying `warehouse/warehouse.duckdb`.
 
-### Entorno de Desarrollo (IDE)
-*   **Zellij**: Multiplexor de terminal utilizado para gestionar el layout del espacio de trabajo y las sesiones de consola concurrentes.
-*   **Neovim (NVChad)**: Editor de texto principal configurado para el desarrollo en Rust y Markdown, integrado mediante el layout de desarrollo del proyecto.
-
-> **Nota:** Se asume que estos binarios están presentes en el `$PATH` del sistema. La mayoría de los comandos definidos en el `justfile` fallarán si estas dependencias no están satisfechas.
+### Optional Dev Environment
+* **Zellij** & **Neovim (NvChad):** Preconfigured terminal workspace via `just enter`.
 
 ---
 
-## 🛠️ Guía de Ejecución y Flujo del Pipeline
-
-El proyecto utiliza `just` para orquestar todas las fases del ciclo de vida del dato y los entornos contenerizados con **Podman**.
-
-### Mapa de Comandos y Artefactos
+## 🛠️ Pipeline Workflow
 
 ```mermaid
 flowchart TD
-    C1["⚡ just etl download"] --> F1[("data/raw/*.sav\n(Landing)")]
+    C1["⚡ just etl download"] --> F1[("data/raw/*.sav\n(Raw)")]
     F1 --> C2["⚡ just etl ingest"]
     C2 --> F2[("data/bronze/*.parquet\n(Bronze)")]
     F2 --> C3["⚡ just etl transform"]
     C3 --> F3[("data/silver/farms.parquet\n(Silver)")]
     F3 --> C4["⚡ just warehouse build"]
-    M1[("mappings/*.csv\n(Dimensiones)")] --> C4
+    M1[("mappings/*.csv\n(Dimensions)")] --> C4
     C4 --> F4[("warehouse/warehouse.duckdb\n(Gold)")]
     F4 --> C5["⚡ just warehouse export-paper"]
     C5 --> F5[("paper/data/*.csv")]
@@ -78,120 +83,53 @@ flowchart TD
     C6 --> PDF["📄 docs/*.pdf\n(Typst)"]
 ```
 
-| Paso | Comando | Entrada (Input) | Salida (Output) |
+| Step | Command | Input | Output |
 | :---: | :--- | :--- | :--- |
-| **1** | `just etl download` | Servidor INIDE (URL) | `data/raw/*.sav` |
+| **1** | `just etl download` | INIDE source URLs | `data/raw/*.sav` |
 | **2** | `just etl ingest` | `data/raw/*.sav` | `data/bronze/*.parquet` + `*-metadata.json` |
-| **3** | `just etl transform` | `data/bronze/*.parquet` (explotaciones + parcelas) | `data/silver/farms.parquet` |
+| **3** | `just etl transform` | `data/bronze/*.parquet` (farms + parcels) | `data/silver/farms.parquet` |
 | **4** | `just warehouse build` | `data/silver/farms.parquet` + `mappings/*.csv` | `warehouse/warehouse.duckdb` |
 | **5** | `just warehouse export-paper` | `warehouse/warehouse.duckdb` | `paper/data/*.csv` |
 | **6** | `just paper compile` | `paper/` + `paper/data/*.csv` | `docs/*.pdf` |
 
----
-
-### Fase 1: Configuración Inicial del Entorno (Setup Phase)
-
-Ejecute `just setup` para inicializar todo el entorno automáticamente, o ejecute cada módulo por separado:
+### Initial Setup
 
 ```bash
-# Configuración completa (construye imágenes, instala dependencias BI/skills, clona referencias y descarga datos)
+# Full setup (container images, dependencies, and raw census download)
 just setup
 
-# O paso a paso por módulo:
-just etl build-compiler           # Imagen compilador Rust (mold + clang)
-just etl build                    # Imagen CLI cenagro-cli (perfil debug por defecto; use `build-prod` para release)
-just analytics build-container    # Imagen del portal BI (Evidence.dev sobre Node.js 24 LTS)
-just analytics setup              # Instala dependencias Node.js en analytics/
-just paper build-container        # Imagen de compilación Typst
+# Or per-module setup:
+just etl build-compiler           # Rust compiler image (mold + clang)
+just etl build                    # cenagro-cli container (debug; use `build-prod` for release)
+just paper build-container        # Typst container image
+```
+
+### Downstream Querying
+
+Once `warehouse/warehouse.duckdb` is built, it can be queried directly via the **DuckDB CLI**, consumed from **Python** (`duckdb` + `pandas`), or used to compile the **Typst** deliverables:
+
+```bash
+just paper compile-article        # Compile scientific article -> docs/article.pdf
+just paper compile-monograph      # Compile full monograph -> docs/main.pdf
 ```
 
 ---
 
-### Fase 2: Flujo de Datos y Ejecución (Data Pipeline Flow)
+## ⚖️ Dual Licensing & Attribution
 
-Una vez completada la fase de configuración, el flujo secuencial de datos se ejecuta mediante los módulos `etl`, `warehouse` y `paper`:
+This repository uses a dual-licensing scheme (see [LICENSE](LICENSE) for full details):
 
-#### 1. Descarga e Ingesta de Fuentes (`cenagro-cli` en Rust)
-Descarga los microdatos oficiales desde los servidores del INIDE y convierte los archivos `.sav` a Parquet usando `ambers`:
-```bash
-# Descarga los archivos SPSS (.sav) originales en la carpeta data/
-just etl download
-
-# Convierte los archivos .sav a formato Parquet columnar y extrae los metadatos JSON
-just etl ingest
-```
-
-#### 2. Procesamiento Vectorizado y Modelado (Rust + DataFusion)
-Ejecuta el motor analítico compilado para aplicar limpieza de tipos, agrupaciones relacionales y feature engineering:
-```bash
-# Procesa y combina fincas con parcelas pre-agregadas, calculando ratios e indicadores
-just etl transform
-```
-> **Salida:** Genera `data/silver/farms.parquet` (capa Silver), una tabla de hechos denormalizada y optimizada para consultas analíticas.
-
-#### 3. Carga del Data Warehouse (DuckDB)
-Inicializa la base de datos analítica local, crea la tabla de hechos a partir del Parquet procesado y acopla los diccionarios dimensionales maestros:
-```bash
-# Crea warehouse/warehouse.duckdb, carga dimensiones (mappings/) y define los Data Marts (vistas)
-just warehouse build
-
-# Exporta los CSV agregados para los gráficos de Typst en paper/data/
-just warehouse export-paper
-```
-
-#### 4. Visualización y Análisis (Evidence.dev — *Archivado / Legacy*)
-> El portal interactivo en `analytics/` se conserva como referencia histórica (ver [analytics/README.md](analytics/README.md)). Si desea ejecutarlo localmente tras `just analytics setup`:
-```bash
-just analytics add-meta
-just analytics run
-```
+* **Source Code & Data Pipeline (`etl/`, `warehouse/`, `infra/`, `justfile`s):** **[MIT License](LICENSE)** — Copyright (c) 2026 **José Daniel Miranda Pérez**.
+* **Integrative Monograph & Slides (`paper/monograph/`, `paper/slides/`):** **[CC-BY 4.0](LICENSE)** — Co-authored by **José Daniel Miranda Pérez, Kendall Ezequiel Aguilar Rodríguez, Ricardo Alberto Oyarzo Morales, and Luis David Medrano Dávila** (UNAN-Managua).
+* **Methodological Scientific Article (`paper/article/`):** **[CC-BY 4.0](LICENSE)** — Sole author: **José Daniel Miranda Pérez**.
+* **Processed Parquet Dataset (Zenodo):** **[CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)** — Created by **José Daniel Miranda Pérez** ([10.5281/zenodo.20652059](https://zenodo.org/records/20652059)).
+* **Third-Party Official Documents (`docs/references/cited/`):** INIDE, MAGFOR, and GRUN publications preserved for reproducibility under [Fair Use & Disclaimer](docs/references/README.md).
 
 ---
 
-## 📊 Capa Semántica y Métricas
-El repositorio implementa métricas críticas para el análisis del sector agropecuario, tales como:
-*   **Intensidad Laboral:** Factor de trabajo permanente y temporal absorbido por manzana de tierra.
-*   **Matrices de Acceso a Crédito:** Mapeo detallado de fuentes de financiamiento y tasas de aprobación por rubro específico (Agrícola, Pecuario, Acuícola, Forestal).
-*   **Aprovechamiento de Suelo:** Clasificación pre-agregada de uso de tierra en categorías anuales, permanentes, pastos y forestales.
+## 📖 How to Cite
 
----
-
-## 👨‍💻 Desarrollo
-Para iniciar un entorno de desarrollo integrado con **Zellij** y **Neovim** (NvChad) pre-configurado:
-```bash
-just enter
-```
-Este comando activa una sesión de terminal multiplexada con el editor, consola de bash y cliente SQL de **DuckDB** listos para operar.
-
----
-
-## ⚖️ Licenciamiento Dual y Atribución
-
-Este repositorio aplica un modelo de licenciamiento diferenciado para salvaguardar la autoría del software y la autoría colectiva del trabajo de investigación (ver detalles completos en [LICENSE](LICENSE)):
-
-* **Pipeline ETL y Software:** Licencia **[MIT](LICENSE)** — Copyright (c) 2026 **José Daniel Miranda Pérez**.
-* **Artículo Científico y Documentación:** Licencia **[Creative Commons CC-BY 4.0](LICENSE)** — Copyright (c) 2026 **Kendall Ezequiel Aguilar Rodríguez, José Daniel Miranda Pérez, Ricardo Alberto Oyarzo Morales, Luis David Medrano Dávila**.
-* **Dataset Procesado:** Licencia **[CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)** — Creado por **José Daniel Miranda Pérez** en Zenodo ([10.5281/zenodo.20652059](https://zenodo.org/records/20652059)).
-* **Documentos Oficiales:** Publicaciones oficiales de INIDE, MAGFOR y GRUN conservadas para reproducibilidad científica bajo [Uso Justo y Descargo de Responsabilidad](docs/references/README.md).
-
----
-
-## 📖 Cómo Citar / How to Cite
-
-Si utiliza este trabajo en sus investigaciones, proyectos o desarrollo de software, por favor cite los componentes correspondientes:
-
-### 1. Para citar el artículo científico (Todos los coautores):
-```bibtex
-@article{aguilar2026impacto,
-  author  = {Aguilar Rodríguez, Kendall Ezequiel and Miranda Pérez, José Daniel and Oyarzo Morales, Ricardo Alberto and Medrano Dávila, Luis David},
-  title   = {Impacto del Financiamiento en la Generación de Empleo y Diversificación Productiva de las Explotaciones Agropecuarias de Nicaragua (CENAGRO 2011)},
-  year    = {2026},
-  school  = {Universidad Nacional Autónoma de Nicaragua, Managua (UNAN-Managua)},
-  note    = {Carrera de Ingeniería en Ciencias de Datos}
-}
-```
-
-### 2. Para citar el pipeline de ingeniería y arquitectura computacional:
+### 1. Data Engineering Pipeline & Architecture
 ```bibtex
 @software{miranda2026pipeline,
   author  = {Miranda Pérez, José Daniel},
@@ -202,7 +140,7 @@ Si utiliza este trabajo en sus investigaciones, proyectos o desarrollo de softwa
 }
 ```
 
-### 3. Para citar el dataset procesado en Parquet (Zenodo):
+### 2. Processed Parquet Dataset (Zenodo)
 ```bibtex
 @dataset{miranda2026dataset,
   author    = {Miranda Pérez, José Daniel},
@@ -212,5 +150,16 @@ Si utiliza este trabajo en sus investigaciones, proyectos o desarrollo de softwa
   version   = {1.0.0},
   doi       = {10.5281/zenodo.20652059},
   url       = {https://doi.org/10.5281/zenodo.20652059}
+}
+```
+
+### 3. Integrative Monograph (All Co-Authors)
+```bibtex
+@article{aguilar2026impacto,
+  author  = {Aguilar Rodríguez, Kendall Ezequiel and Miranda Pérez, José Daniel and Oyarzo Morales, Ricardo Alberto and Medrano Dávila, Luis David},
+  title   = {Impacto del Financiamiento en la Generación de Empleo y Diversificación Productiva de las Explotaciones Agropecuarias de Nicaragua (CENAGRO 2011)},
+  year    = {2026},
+  school  = {Universidad Nacional Autónoma de Nicaragua, Managua (UNAN-Managua)},
+  note    = {Carrera de Ingeniería en Ciencias de Datos}
 }
 ```
