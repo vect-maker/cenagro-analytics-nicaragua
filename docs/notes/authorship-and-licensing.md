@@ -6,8 +6,7 @@
 
 - **Sole author of this scientific article & creator of the pipeline:** **José Daniel Miranda Pérez** (`ORCID: 0009-0006-5609-4765`, `jose.miranda25405450@estu.unan.edu.ni`).
   - Designed and implemented the entire repository architecture, Rust CLI (`cenagro-cli`), DataFusion ETL pipeline, DuckDB dimensional warehouse, containerization (`Podman`/`Just`), Zenodo dataset curation, and this scientific article.
-- **Original monograph co-authors:** Kendall Ezequiel Aguilar Rodríguez, Ricardo Alberto Oyarzo Morales, and Luis David Medrano Dávila contributed to writing the original integrative monograph (`paper/monograph/main.typ`), **not** to the pipeline engineering or this standalone methodological article.
-- **Academic Tutor:** **MSc. Deyvi Antonio López Rojas** (`ORCID: 0009-0002-0475-4443`, `dlopez@unan.edu.ni`) — supervision / academic advisory (include in course deliverable header; confirm whether listed as co-author or acknowledged at journal submission).
+- **Original monograph co-authors & tutor:** Kendall Ezequiel Aguilar Rodríguez, Ricardo Alberto Oyarzo Morales, and Luis David Medrano Dávila contributed to writing the original integrative monograph (`paper/monograph/main.typ`), and **MSc. Deyvi Antonio López Rojas** served as academic tutor for that monograph only. None of them were involved in designing the data pipeline or authoring this standalone scientific article.
 
 ## Dual Licensing Alignment
 

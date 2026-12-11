@@ -1,6 +1,5 @@
 #import "../metadata.typ": (
   authors,
-  tutor,
   date,
   location,
   university,
@@ -62,11 +61,6 @@
   #v(0.55em)
   #text(size: 10.5pt)[
     *#lead-author.formal-name* (#link("mailto:" + lead-author.email)[#lead-author.email], ORCID: #link("https://orcid.org/" + lead-author.orcid)[#lead-author.orcid])
-  ]
-
-  #v(0.35em)
-  #text(size: 10.5pt)[
-    *Tutor:* #tutor.name (#link("mailto:" + tutor.email)[#tutor.email], ORCID: #link("https://orcid.org/" + tutor.orcid)[#tutor.orcid])
   ]
 
   #v(0.35em)
