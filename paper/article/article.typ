@@ -12,9 +12,11 @@
 
 #let article-title = "Arquitectura reproducible en un solo nodo para la ingesta y análisis OLAP de microdatos censales SPSS mediante Rust, Apache DataFusion y DuckDB: validación con el IV CENAGRO de Nicaragua"
 
+#let lead-author = authors.at(0)
+
 #set document(
   title: article-title,
-  author: authors.map(a => a.formal-name),
+  author: lead-author.formal-name,
   date: date,
 )
 
@@ -59,9 +61,7 @@
 
   #v(0.55em)
   #text(size: 10.5pt)[
-    #authors.map(a => [
-      *#a.formal-name* (#link("mailto:" + a.email)[#a.email], ORCID: #link("https://orcid.org/" + a.orcid)[#a.orcid])
-    ]).join([\ ])
+    *#lead-author.formal-name* (#link("mailto:" + lead-author.email)[#lead-author.email], ORCID: #link("https://orcid.org/" + lead-author.orcid)[#lead-author.orcid])
   ]
 
   #v(0.35em)

@@ -6,7 +6,7 @@ Este repositorio utiliza un esquema de licenciamiento dual para distinguir los d
 
 ## 1. Código Fuente y Pipeline de Datos (Software)
 
-El código fuente de este repositorio (incluyendo el pipeline ETL en Rust/Apache DataFusion, scripts de ingesta en Python, esquemas DDL/DML para DuckDB y la configuración de contenedores) se distribuye bajo la **Licencia MIT**:
+El código fuente de este repositorio (incluyendo el CLI de descarga e ingesta en Rust, el pipeline ETL en Apache DataFusion, esquemas DDL/DML para DuckDB, recetas en Just y la configuración de contenedores) se distribuye bajo la **Licencia MIT**:
 
 ```text
 MIT License
@@ -34,15 +34,18 @@ SOFTWARE.
 
 ---
 
-## 2. Artículo Científico, Textos e Informes Analíticos (Contenido)
+## 2. Producción Académica, Textos e Informes Analíticos (Contenido)
 
-El manuscrito del artículo científico (`paper/`), figuras generadas, informes y textos explicativos se distribuyen bajo la licencia **Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)**:
+Los manuscritos, figuras generadas, informes y textos explicativos bajo `paper/` se distribuyen bajo la licencia **Creative Commons Atribución 4.0 Internacional (CC-BY 4.0)**:
 
-**Titulares de los derechos de autor (Coautores):**
-* Kendall Ezequiel Aguilar Rodríguez
+**Monografía integradora y materiales derivados (`paper/monograph/`, `paper/slides/`):**
 * José Daniel Miranda Pérez
+* Kendall Ezequiel Aguilar Rodríguez
 * Ricardo Alberto Oyarzo Morales
 * Luis David Medrano Dávila
+
+**Artículo científico metodológico (`paper/article/`):**
+* José Daniel Miranda Pérez *(autor único; obra enfocada en la metodología y arquitectura de ingeniería de datos)*
 
 Universidad Nacional Autónoma de Nicaragua, Managua (UNAN-Managua).
 
